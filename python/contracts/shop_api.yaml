@@ -1,0 +1,86 @@
+# 工具 ↔ 后端接口 参数契约（单一事实源）
+#
+# 用途（三道防线）：
+#   1) `tools[].accepts` 必须等于该工具函数对 LLM 暴露的参数集
+#      —— 工具改了参数却没更新契约 → 测试失败；
+#   2) `tools[].calls[].sends` 必须是 `endpoints[].params` 的子集
+#      —— 工具发了后端不认的参数（曾发生：category/sortBy 被 Spring 静默忽略）→ 测试失败；
+#   3) `normalization.cases` 由两侧实现（Java util/TextNormalizer、Python services/text_normalizer.py）
+#      用同一组用例校验 —— 归一化规则漂移 → 测试失败。
+#   断言方：tests/contract/test_tool_api_contract.py（Python 侧）+
+#           src/test/java/com/knowledge/agent/util/TextNormalizerTest.java（Java 侧）
+contracts:
+  shop:
+    version: 1
+
+    normalization:
+      impl:
+        java: com.knowledge.agent.util.TextNormalizer
+        python: app/services/text_normalizer.py
+      rules:
+        - fullwidth_to_halfwidth   # 全角 ASCII → 半角（全角空格 → 普通空格）
+        - strip_whitespace         # normalize：删除所有空白
+        - lowercase                # normalize：小写折叠
+        - drop_bracket_content     # core_keyword：去掉括号及其内容（括号半/全角混用也可配对）
+        - squeeze_whitespace       # core_keyword：内部空白压缩为单空格
+      cases:
+        - raw: "海底捞火锅(水晶城购物中心店）"
+          normalize: "海底捞火锅(水晶城购物中心店)"
+          core_keyword: "海底捞火锅"
+        - raw: "INLOVE KTV(水晶城店)"
+          normalize: "inlovektv(水晶城店)"
+          core_keyword: "INLOVE KTV"
+        - raw: "１０３茶餐厅"
+          normalize: "103茶餐厅"
+          core_keyword: "103茶餐厅"
+        - raw: " 幸福里老北京涮锅（丝联店） "
+          normalize: "幸福里老北京涮锅(丝联店)"
+          core_keyword: "幸福里老北京涮锅"
+        - raw: "蔡馬洪涛烤肉·老北京铜锅涮羊肉"
+          normalize: "蔡馬洪涛烤肉·老北京铜锅涮羊肉"
+          core_keyword: "蔡馬洪涛烤肉·老北京铜锅涮羊肉"
+
+    # 后端接口：params 是后端实际接收的参数名（改后端必须同步改这里）
+    endpoints:
+      - path: "/api/shop/{id}"
+        method: GET
+        params: [id]
+      - path: "/api/shop/list"
+        method: GET
+        params: [area, minScore, category, name, sortBy]
+      - path: "/api/shop/search"
+        method: GET
+        params: [name, limit]
+      - path: "/api/voucher/{id}"
+        method: GET
+        params: [id]
+      - path: "/api/voucher-order/{id}"
+        method: GET
+        params: [id]
+
+    # 工具侧：accepts = 对 LLM 暴露的参数；calls = 实际调用的接口与其发送的参数名
+    tools:
+      - name: query_shop
+        accepts: [shop_id, shop_name]
+        calls:
+          - {path: "/api/shop/{id}", sends: [id]}
+          - {path: "/api/shop/search", sends: [name, limit]}
+      - name: query_shops
+        accepts: [category, min_score, sort_by, area, name]
+        calls:
+          - {path: "/api/shop/list", sends: [area, minScore, category, name, sortBy]}
+      - name: query_order
+        accepts: [order_id]
+        calls:
+          - {path: "/api/voucher-order/{id}", sends: [id]}
+      - name: query_voucher
+        accepts: [voucher_id]
+        calls:
+          - {path: "/api/voucher/{id}", sends: [id]}
+
+    enums:
+      sortBy: [score, sold]
+    limits:
+      search_limit:
+        default: 5
+        max: 20

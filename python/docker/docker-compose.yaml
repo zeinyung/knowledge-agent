@@ -1,0 +1,87 @@
+name: knowledge-agent-local
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: knowledge_agent
+      MYSQL_USER: agent
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/dw.sql:/docker-entrypoint-initdb.d/02-dw.sql:ro
+      - ./mysql/meta.sql:/docker-entrypoint-initdb.d/03-meta.sql:ro
+      - ../../java/scripts/init_schema.sql:/docker-entrypoint-initdb.d/01-business.sql:ro
+    # 时区固定 +08:00：表上的 ON UPDATE CURRENT_TIMESTAMP 由数据库生成时间戳，
+    # 而容器默认是 UTC，会与 Java 侧 LocalDateTime.now()（Asia/Shanghai）差 8 小时。
+    # 应用层对关键表已改为显式写 updated_at（显式值优先于 ON UPDATE，已实测验证），
+    # 这里兜底覆盖其余未显式赋值的列，保证全库时间戳同源。
+    # 注意：这几个参数是 command 的续行，中间不能插注释（会打断 YAML 折叠块）。
+    command: --character-set-server=utf8mb4
+      --collation-server=utf8mb4_general_ci
+      --default-time-zone=+08:00
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+  elasticsearch:
+    build: ./elasticsearch
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+    ports:
+      - "127.0.0.1:9200:9200"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+  kibana:
+    image: kibana:8.19.10
+    restart: unless-stopped
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+    ports:
+      - "127.0.0.1:5601:5601"
+    depends_on:
+      - elasticsearch
+
+  qdrant:
+    image: qdrant/qdrant:v1.16
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333" # HTTP
+      - "127.0.0.1:6334:6334" # gRPC
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  embedding:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.8
+    platform: linux/amd64
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:80"
+    environment:
+      MODEL_ID: /models/bge-large-zh-v1.5
+      MAX_CONCURRENT_REQUESTS: "16"
+      MAX_BATCH_TOKENS: "16384"
+    volumes:
+      - ./embedding/bge-large-zh-v1.5:/models/bge-large-zh-v1.5
+  rerank:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.8
+    platform: linux/amd64
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8082:80"
+    environment:
+      MODEL_ID: /models/bge-reranker-base
+      MAX_CONCURRENT_REQUESTS: "8"
+      MAX_BATCH_TOKENS: "16384"
+    volumes:
+      - ./reranker/bge-reranker-base:/models/bge-reranker-base
+volumes:
+  mysql_data:
+  es_data:
+  qdrant_data:

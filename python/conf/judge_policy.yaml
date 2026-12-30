@@ -1,0 +1,52 @@
+# judge 面板策略配置（问题 12：judge 校准制度化 / 多 judge 交叉）
+#
+# 目的：把"用哪个 judge 评、评几遍、一致率多少才算可用、分歧样本怎么挑出来人工裁决"
+# 从代码里抽出来，可配置、可扩展、可复现。
+# 加载器：app/conf/judge_policy.py（点分路径读取，如 policy("consistency.kappa_min")）。
+#
+# ⚠️ 三条设计约束（不改会造成"做了也白做"）：
+#   1. **凭据只从环境变量读** —— 本文件里不写任何密钥；
+#   2. **metric 定义唯一，只换模型** —— 否则分歧无法归因（是模型差异还是 metric 差异？）；
+#   3. **必须至少有一个非 Qwen 系 judge** —— 同源模型会「一致地错」（correlated bias），
+#      彼此一致率高但不代表对；真正的判据是「与人工金标的一致」。
+judge_policy:
+  version: 1
+
+  # ---- judge 注册表（凭据只写环境变量名）----
+  judges:
+    - name: qwen_plus
+      model: qwen-plus
+      env_key: JUDGE_API_KEY
+      env_base: JUDGE_BASE_URL
+      role: primary                     # 主 judge：历史指标（F 0.9389 等）都出自它
+      caveat: null
+
+    - name: qwen_max
+      model: qwen-max
+      env_key: JUDGE_API_KEY
+      env_base: JUDGE_BASE_URL
+      role: cross_scale                 # 同源跨规模：能测"规模敏感性"，**不能**解 correlated bias
+      caveat: "与 qwen_plus 同厂商，属同源；只能看规模敏感性，不能当作跨源交叉"
+
+    - name: deepseek_chat
+      model: deepseek-chat
+      env_key: LLM_API_KEY
+      env_base: null
+      base_url: https://api.deepseek.com/v1   # env_base 为空时用这个字面值
+      role: cross_vendor_reference      # 跨厂商参考 —— 但它是**被测模型**，有自评偏差
+      caveat: "被测模型，存在自评偏差；只作分歧检出参考，**不作最终判据**"
+
+  # ---- 面板执行 ----
+  panel:
+    metrics: [faithfulness]     # 目前只跑 faithfulness（answer_relevancy 需要 embedding 服务）
+    repeats: 2                  # 每个 judge 重复次数：用来量「judge 内噪声带宽」
+
+  # ---- 一致性判定 ----
+  consistency:
+    binarize_threshold: 0.8     # 连续分二值化阈值（算 Cohen's Kappa 用）
+    kappa_min: 0.6              # 低于此值 → 该指标「不可单独引用」（问题 12 的校准闸门）
+    disagree_gap: 0.2           # 两个 judge 的分数差 ≥ 该值 → 判为分歧样本（导出人工裁决）
+
+  # ---- 抽样（控制成本；0 = 全量）----
+  sampling:
+    per_category: 0

@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>企业智能平台</title>
+  <link rel="stylesheet" href="/css/element.css">
+  <style>
+    body { margin: 0; font-family: "Microsoft YaHei", sans-serif; background: #f0f2f5; }
+    #app { height: 100vh; display: flex; flex-direction: column; }
+    .topbar { height: 56px; background: #1f6feb; color: #fff; display: flex; align-items: center;
+              padding: 0 24px; font-size: 18px; font-weight: 600; }
+    .topbar .spacer { flex: 1; }
+    .topbar .user { font-size: 14px; font-weight: 400; margin-right: 16px; }
+    .layout { flex: 1; display: flex; overflow: hidden; }
+    .aside { width: 180px; background: #fff; border-right: 1px solid #e8e8e8; padding-top: 12px; }
+    .menu-item { padding: 12px 24px; cursor: pointer; font-size: 14px; color: #303133; }
+    .menu-item.active { background: #ecf3ff; color: #1f6feb; border-right: 3px solid #1f6feb; }
+    .main { flex: 1; padding: 20px; overflow: auto; }
+    .card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+    .shop-card { cursor: pointer; }
+    .chat { height: 480px; display: flex; flex-direction: column; }
+    .chat-box { flex: 1; overflow-y: auto; border: 1px solid #eee; border-radius: 6px; padding: 12px; margin-bottom: 10px; }
+    .msg { margin-bottom: 10px; max-width: 80%; padding: 8px 12px; border-radius: 8px; font-size: 14px; white-space: pre-wrap; }
+    .msg.user { margin-left: auto; background: #d6e6ff; }
+    .msg.ai { background: #f4f4f4; }
+  </style>
+</head>
+<body>
+<div id="app">
+  <div class="topbar">
+    🏬 企业智能平台
+    <div class="spacer"></div>
+    <span class="user">👤 {{ username }}（{{ roleText }}）</span>
+    <el-button size="mini" @click="logout">退出</el-button>
+  </div>
+  <div class="layout">
+    <div class="aside">
+      <div v-for="m in menus" :key="m.key" class="menu-item" :class="{active: active===m.key}" @click="switchMenu(m.key)">
+        {{ m.label }}
+      </div>
+    </div>
+    <div class="main">
+      <!-- 店铺 -->
+      <div v-if="active==='shop' && shopView==='list'">
+        <el-input v-model="shopQuery" placeholder="搜索店铺名/商圈" style="width:300px;margin-bottom:12px" @keyup.enter.native="loadShops"></el-input>
+        <el-button type="primary" @click="loadShops">搜索</el-button>
+        <el-table :data="shops" style="margin-top:12px" @row-click="openShop">
+          <el-table-column prop="id" label="ID" width="70"></el-table-column>
+          <el-table-column prop="name" label="店铺"></el-table-column>
+          <el-table-column prop="area" label="商圈" width="110"></el-table-column>
+          <el-table-column label="评分" width="90">
+            <template slot-scope="s">{{ (s.row.score/10).toFixed(1) }}</template>
+          </el-table-column>
+          <el-table-column prop="avgPrice" label="人均(元)" width="100">
+            <template slot-scope="s">{{ (s.row.avgPrice/100).toFixed(0) }}</template>
+          </el-table-column>
+          <el-table-column prop="sold" label="销量" width="90"></el-table-column>
+        </el-table>
+      </div>
+
+      <!-- 店铺详情（按 hmdp 方式：照片 + 信息 + 优惠券 + 网友点评） -->
+      <div v-if="active==='shop' && shopView==='detail'">
+        <el-button size="mini" icon="el-icon-back" @click="backToShops">返回店铺列表</el-button>
+        <div class="card" v-if="selectedShop">
+          <div style="display:flex">
+            <div style="width:360px;margin-right:20px">
+              <img v-if="selectedShop.images" :src="selectedShop.images.split(',')[0]" style="width:100%;border-radius:8px" @error="onImgError(selectedShop)">
+              <div v-else style="width:100%;height:200px;background:#f0f0f0;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#999">无照片</div>
+            </div>
+            <div style="flex:1">
+              <h2 style="margin:0 0 10px">{{ selectedShop.name }}</h2>
+              <p>📍 {{ selectedShop.area }} · {{ selectedShop.address }}</p>
+              <p>⭐ 评分 {{ (selectedShop.score/10).toFixed(1) }} ｜ 💰 人均 {{ (selectedShop.avgPrice/100).toFixed(0) }} 元 ｜ 🔥 销量 {{ selectedShop.sold }} ｜ 💬 评论 {{ selectedShop.comments }}</p>
+              <p>🕐 营业时间：{{ selectedShop.openHours }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">🎫 本店优惠券</h3>
+          <el-table :data="shopVouchers">
+            <el-table-column prop="title" label="券"></el-table-column>
+            <el-table-column label="支付(元)" width="100">
+              <template slot-scope="s">{{ (s.row.payValue/100).toFixed(2) }}</template>
+            </el-table-column>
+            <el-table-column label="抵扣(元)" width="100">
+              <template slot-scope="s">{{ (s.row.actualValue/100).toFixed(2) }}</template>
+            </el-table-column>
+            <el-table-column prop="rules" label="规则"></el-table-column>
+            <el-table-column label="使用/秒杀日期" width="200">
+              <template slot-scope="s">
+                <span v-if="s.row.type===1 && s.row.seckillBeginTime">秒杀 {{ (s.row.seckillBeginTime||'').substring(0,16) }} ~ {{ (s.row.seckillEndTime||'').substring(0,16) }}</span>
+                <span v-else-if="s.row.type===1">秒杀进行中</span>
+                <span v-else-if="s.row.beginTime">{{ (s.row.beginTime||'').substring(0,10) }} ~ {{ (s.row.endTime||'').substring(0,10) }}</span>
+                <span v-else>长期有效</span>
+              </template>
+            </el-table-column>
+            <el-table-column label="操作" width="130">
+              <template slot-scope="s">
+                <el-button v-if="s.row.type===1" size="mini" type="danger" @click="seckill(s.row.id)">秒杀抢购</el-button>
+                <el-button v-else size="mini" type="primary" @click="buyVoucher(s.row.id)">购买</el-button>
+              </template>
+            </el-table-column>
+          </el-table>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">💬 网友评价</h3>
+          <div v-if="!shopBlogs.length" style="color:#999">暂无评价</div>
+          <div v-for="b in shopBlogs" :key="b.id" style="border-bottom:1px solid #f0f0f0;padding:10px 0">
+            <div style="font-weight:600">{{ b.title }}</div>
+            <div style="color:#666;font-size:13px;margin-top:4px">{{ b.content }}</div>
+            <div v-if="b.images" style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
+              <img v-for="(img, idx) in b.images.split(',')" :key="idx" :src="img" style="width:80px;height:80px;object-fit:cover;border-radius:6px" @error="onBlogImgError">
+            </div>
+            <div style="color:#999;font-size:12px;margin-top:4px">👍 {{ b.liked }} ｜ {{ b.createTime }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 我的优惠券（已购，按店铺分组） -->
+      <div v-if="active==='voucher'">
+        <div v-if="!myVouchers.length" style="color:#909399;padding:20px">还没有购买过优惠券，去店铺逛逛吧～</div>
+        <div v-for="g in voucherGroups" :key="g.shopId" class="card">
+          <h3 style="margin-top:0">🏪 {{ g.shopName }}</h3>
+          <el-table :data="g.vouchers">
+            <el-table-column prop="voucherTitle" label="券"></el-table-column>
+            <el-table-column label="支付(元)" width="100">
+              <template slot-scope="s">{{ (s.row.payValue/100).toFixed(2) }}</template>
+            </el-table-column>
+            <el-table-column label="抵扣(元)" width="100">
+              <template slot-scope="s">{{ (s.row.actualValue/100).toFixed(2) }}</template>
+            </el-table-column>
+            <el-table-column label="状态" width="100">
+              <template slot-scope="s">{{ statusText(s.row.orderStatus) }}</template>
+            </el-table-column>
+            <el-table-column prop="createTime" label="购买时间"></el-table-column>
+          </el-table>
+        </div>
+      </div>
+
+      <!-- 我的订单 -->
+      <div v-if="active==='order'">
+        <el-radio-group v-model="orderScope" v-if="isOperator" style="margin-bottom:12px">
+          <el-radio-button label="my">我的订单</el-radio-button>
+          <el-radio-button label="all">全平台订单</el-radio-button>
+        </el-radio-group>
+        <el-table :data="orders">
+          <el-table-column prop="id" label="订单号" width="160"></el-table-column>
+          <el-table-column prop="voucherId" label="券ID" width="80"></el-table-column>
+          <el-table-column label="状态" width="100">
+            <template slot-scope="s">{{ statusText(s.row.status) }}</template>
+          </el-table-column>
+          <el-table-column prop="createTime" label="下单时间"></el-table-column>
+          <el-table-column label="操作" width="100">
+            <template slot-scope="s">
+              <el-button v-if="[1,2].includes(s.row.status)" size="mini" @click="refund(s.row.id)">退款</el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
+
+      <!-- 点评 -->
+      <div v-if="active==='blog'">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <el-select v-model="blog.shopId" placeholder="选择关联商家" filterable style="width:320px">
+              <el-option v-for="s in shops" :key="s.id" :value="s.id" :label="s.name + '（' + s.area + ' · ' + s.address + '）'"></el-option>
+            </el-select>
+            <el-input v-model="blog.title" placeholder="标题" style="width:260px"></el-input>
+            <el-upload action="" :auto-upload="false" :show-file-list="false" :on-change="onBlogImgChange">
+              <el-button size="small">选择照片</el-button>
+            </el-upload>
+            <span v-if="blog.images" style="color:#67c23a;font-size:13px">已选 {{ blog.images.split(',').length }} 张</span>
+          </div>
+          <el-input type="textarea" :rows="3" v-model="blog.content" placeholder="点评内容（口感、环境、服务…）" style="margin-top:10px"></el-input>
+          <el-button type="primary" style="margin-top:10px" @click="publishBlog">发布点评</el-button>
+        </div>
+        <el-table :data="blogs">
+          <el-table-column prop="id" label="ID" width="70"></el-table-column>
+          <el-table-column prop="shopId" label="店铺" width="80"></el-table-column>
+          <el-table-column prop="title" label="标题"></el-table-column>
+          <el-table-column prop="liked" label="赞" width="70"></el-table-column>
+          <el-table-column label="操作" width="100">
+            <template slot-scope="s">
+              <el-button size="mini" type="danger" @click="removeBlog(s.row.id)">删除</el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
+
+      <!-- 文档管理（admin/department_member） -->
+      <div v-if="active==='doc'">
+        <div class="card">
+          <el-upload action="" :auto-upload="false" :on-change="onDocChange" :limit="1">
+            <el-button size="small" type="primary">选择文件（md/pdf）</el-button>
+          </el-upload>
+          <div style="margin-top:8px">
+            <el-select v-model="workspaceId" placeholder="选择归属部门" style="width:220px"
+                       :disabled="docVisibility===1 || role==='department_member'" @focus="loadWorkspaces">
+              <el-option v-for="w in workspaces" :key="w.id" :label="w.name" :value="w.id"></el-option>
+            </el-select>
+            <span v-if="role==='department_member' && workspaceId" style="color:#909399;font-size:12px;margin-left:6px">
+              归属：{{ wsLabel(workspaceId) }}（本部门，不可选其他部门）
+            </span>
+            <el-radio-group v-model="docVisibility" style="margin-left:12px">
+              <el-radio :label="0">部门内</el-radio>
+              <el-radio :label="1">公开（所有消费者可见）</el-radio>
+            </el-radio-group>
+          </div>
+          <el-button type="success" style="margin-top:8px" @click="uploadDoc">上传政策文档</el-button>
+        </div>
+        <p style="color:#909399">上传到 Python 文档管线（解析→切片→向量化→Qdrant+ES），消费者可通过 AI 助手问答。</p>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div style="font-weight:600">已上传文件（按部门分类）</div>
+            <el-button size="mini" @click="loadDocuments">刷新列表</el-button>
+          </div>
+          <el-tabs v-model="docWs" type="card" v-if="docGroups.length">
+            <el-tab-pane v-for="g in docGroups" :key="g.workspaceId" :label="wsLabel(g.workspaceId)" :name="String(g.workspaceId)">
+              <el-table :data="g.docs" size="small">
+                <el-table-column prop="id" label="ID" width="60"></el-table-column>
+                <el-table-column prop="title" label="文件名"></el-table-column>
+                <el-table-column prop="fileType" label="类型" width="70"></el-table-column>
+                <el-table-column prop="createdAt" label="上传时间" width="180"></el-table-column>
+                <el-table-column label="操作" width="180">
+                  <template slot-scope="s">
+                    <el-upload action="" :auto-upload="false" :show-file-list="false" :on-change="f => onDocUpdateChange(f, s.row)" style="display:inline-block">
+                      <el-button size="mini" type="primary">更新</el-button>
+                    </el-upload>
+                    <el-button size="mini" type="danger" @click="deleteDocument(s.row)">删除</el-button>
+                  </template>
+                </el-table-column>
+              </el-table>
+            </el-tab-pane>
+          </el-tabs>
+          <p v-else style="color:#909399">暂无已上传文件</p>
+        </div>
+      </div>
+
+      <!-- 账号管理（admin） -->
+      <div v-if="active==='user'">
+        <div class="card">
+          <el-input v-model="newUser.username" placeholder="用户名" style="width:180px"></el-input>
+          <el-input v-model="newUser.password" placeholder="密码" style="width:180px;margin-left:8px"></el-input>
+          <el-select v-model="newUser.role" placeholder="角色" style="width:140px;margin-left:8px">
+            <el-option label="部门成员 department_member" value="department_member"></el-option>
+            <el-option label="管理员 admin" value="admin"></el-option>
+          </el-select>
+          <el-select v-model="newUser.workspaceId" placeholder="选择部门" style="width:190px;margin-left:8px" @focus="loadWorkspaces">
+            <el-option v-for="w in workspaces" :key="w.id" :label="w.name" :value="w.id"></el-option>
+          </el-select>
+          <el-button type="primary" style="margin-left:8px" @click="createUser">分配账号</el-button>
+        </div>
+        <p style="color:#909399">department_member/admin 账号由管理员统一分配；消费者通过登录页手机号注册。</p>
+      </div>
+
+      <!-- AI 助手 -->
+      <div v-if="active==='ai'">
+        <div class="card" v-if="hitlProposals.length" style="margin-bottom:8px">
+          <div style="font-weight:600;margin-bottom:6px">待确认操作</div>
+          <div v-for="p in hitlProposals" :key="p.id" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <span style="flex:1">{{ p.summary }}<span v-if="p.confirmStep>0" style="color:#909399;font-size:12px">（已确认 {{ p.confirmStep }} 次）</span></span>
+            <el-button size="mini" type="primary" :disabled="confirmingId===p.id" @click="confirmProposal(p)">{{ confirmButtonText(p) }}</el-button>
+            <el-button size="mini" type="info" :disabled="confirmingId===p.id || !!unresolvedProposalIds[p.id]" @click="cancelProposal(p)">取消</el-button>
+          </div>
+        </div>
+        <div class="card chat">
+          <div class="chat-box" ref="chatBox">
+            <div v-for="(m,i) in messages" :key="i">
+              <div class="msg" :class="m.role">{{ m.text }}</div>
+            </div>
+          </div>
+          <div style="display:flex">
+            <el-input v-model="question" placeholder="问我店铺、优惠券、政策…" @keyup.enter.native="ask"></el-input>
+            <el-button type="primary" style="margin-left:8px" :disabled="loading" @click="ask">发送</el-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/js/vue.js"></script>
+<script src="/js/axios.min.js"></script>
+<script src="/js/element.js"></script>
+<script src="/js/common.js"></script>
+<script>
+  new Vue({
+    el: "#app",
+    data: {
+      active: "shop",
+      username: sessionStorage.getItem("username") || "",
+      role: Auth.role(),
+      menus: [],
+      // shop
+      shopQuery: "", shops: [], shopView: "list", selectedShop: null, shopVouchers: [], shopBlogs: [],
+      // voucher（已购券）
+      vouchers: [], myVouchers: [],
+      // order
+      orderScope: "my", orders: [],
+      // blog
+      blog: { shopId: null, title: "", content: "", images: "" }, blogs: [],
+      // doc
+      docFile: null, workspaceId: null, docVisibility: 0, documents: [], docWs: "1", workspaces: [],
+      // ai
+      question: "", messages: [], loading: false, threadId: "web-" + Date.now(),
+      hitlProposals: [], confirmingId: null, unresolvedProposalIds: {},
+      // user admin
+      newUser: { username: "", password: "", role: "department_member", workspaceId: null }
+    },
+    computed: {
+      isOperator() { return Auth.isOperator(); },  // 订单域遗留：operator 已废止 → 实际仅 admin 命中
+      isMember() { return Auth.isMember(); },
+      roleText() { return {consumer:"消费者",department_member:"部门成员",admin:"管理员"}[this.role] || this.role; },
+      voucherGroups() {
+        const map = {};
+        this.myVouchers.forEach(v => {
+          if (!map[v.shopId]) map[v.shopId] = { shopId: v.shopId, shopName: v.shopName, vouchers: [] };
+          map[v.shopId].vouchers.push(v);
+        });
+        return Object.values(map);
+      },
+      docGroups() {
+        const map = {};
+        this.documents.forEach(d => {
+          const ws = d.workspaceId || 0;
+          if (!map[ws]) map[ws] = { workspaceId: ws, docs: [] };
+          map[ws].docs.push(d);
+        });
+        return Object.values(map);
+      }
+    },
+    created() {
+      if (!Auth.isLoggedIn()) { location.href = "/login.html"; return; }
+      this.menus = [
+        { key: "shop", label: "🏪 店铺查询" },
+        { key: "voucher", label: "🎫 优惠券" },
+        { key: "order", label: "📦 我的订单" },
+        { key: "blog", label: "✍️ 点评管理" },
+        { key: "ai", label: "🤖 AI 助手" },
+      ];
+      if (Auth.isMember()) this.menus.push({ key: "doc", label: "📄 文档管理" });
+      if (Auth.isAdmin()) this.menus.push({ key: "user", label: "👥 账号管理" });
+      if (Auth.isMember()) this.loadDocuments();
+      this.loadWorkspaces();
+      this.loadMyIdentity();
+      this.loadShops();
+      this.loadHitlProposals();
+    },
+    methods: {
+      logout() { Auth.logout(); },
+      switchMenu(key) {
+        this.active = key;
+        if (key === "shop") this.loadShops();
+        if (key === "voucher") this.loadVouchers();
+        if (key === "order") this.loadOrders();
+        if (key === "blog") this.loadBlogs();
+      },
+      async loadShops() {
+        const data = await axios.get("/api/shop/list", { params: { area: this.shopQuery || undefined } });
+        this.shops = data.data;
+      },
+      async openShop(row) {
+        this.selectedShop = row;
+        this.shopView = "detail";
+        const v = await axios.get("/api/voucher/list/" + row.id);
+        this.shopVouchers = v.data;
+        const b = await axios.get("/api/blog/of/shop/" + row.id);
+        this.shopBlogs = b.data;
+      },
+      backToShops() {
+        this.shopView = "list";
+        this.selectedShop = null;
+      },
+      onImgError(shop) {
+        shop.images = "";
+      },
+      onBlogImgError(e) {
+        e.target.style.display = "none";
+      },
+      async buyVoucher(voucherId) {
+        try {
+          const data = await axios.post("/api/voucher-order/buy/" + voucherId);
+          this.$message.success(data.data);
+        } catch (e) { this.$message.error(e.message || "购买失败"); }
+      },
+      async loadVouchers() {
+        // 当前登录用户已购买的优惠券（按店铺分组展示）
+        const data = await axios.get("/api/voucher-order/my-vouchers");
+        this.myVouchers = data.data;
+      },
+      async seckill(voucherId) {
+        try {
+          const data = await axios.post("/api/voucher-order/seckill/" + voucherId);
+          this.$message.success(data.data);
+          this.loadOrders();
+        } catch (e) { this.$message.error(e.message); }
+      },
+      async loadOrders() {
+        if (this.orderScope === "all" && this.isOperator) {
+          const data = await axios.get("/api/voucher-order/all");
+          this.orders = data.data;
+        } else {
+          const data = await axios.get("/api/voucher-order/my");
+          this.orders = data.data;
+        }
+      },
+      async refund(orderId) {
+        try {
+          const data = await axios.post("/api/voucher-order/" + orderId + "/refund");
+          this.$message.success(data.data);
+          this.loadOrders();
+        } catch (e) { this.$message.error(e.message); }
+      },
+      statusText(s) {
+        return {1:"未支付",2:"已支付",3:"已核销",4:"已取消",5:"退款中",6:"已退款"}[s] || s;
+      },
+      async onBlogImgChange(file) {
+        // 上传点评照片，返回路径拼接进 images（多张逗号分隔）
+        const form = new FormData();
+        form.append("file", file.raw);
+        try {
+          const resp = await axios.post("/api/upload", form, { headers: { "Content-Type": "multipart/form-data" } });
+          const url = resp.data;
+          const current = this.blog.images ? this.blog.images.split(",") : [];
+          current.push(url);
+          this.blog.images = current.join(",");
+        } catch (e) { this.$message.error("图片上传失败"); }
+      },
+      async publishBlog() {
+        if (!this.blog.shopId || !this.blog.title) {
+          this.$message.warning("请选择商家并填写标题");
+          return;
+        }
+        try {
+          const data = await axios.post("/api/blog", {
+            shopId: Number(this.blog.shopId),
+            title: this.blog.title,
+            content: this.blog.content || this.blog.title,
+            images: this.blog.images
+          });
+          this.$message.success("发布成功");
+          this.blog = { shopId: null, title: "", content: "", images: "" };
+          this.loadBlogs();
+        } catch (e) { this.$message.error(e.message); }
+      },
+      async loadBlogs() {
+        const data = await axios.get("/api/blog/my");
+        this.blogs = data.data;
+      },
+      async removeBlog(id) {
+        try {
+          await axios.delete("/api/blog/" + id);
+          this.$message.success("已删除");
+          this.loadBlogs();
+        } catch (e) { this.$message.error(e.message); }
+      },
+      onDocChange(file) { this.docFile = file.raw; },
+      async loadWorkspaces() {
+        if (this.workspaces.length) return;
+        try {
+          const data = await axios.get("/api/workspace/list");
+          this.workspaces = data.data || [];
+        } catch (e) { /* 部门列表加载失败不阻塞页面 */ }
+      },
+      async loadMyIdentity() {
+        try {
+          const data = await axios.get("/api/auth/me");
+          const me = data.data || {};
+          // department_member 上传归属锁定本部门（后端强制，这里只为展示与提交一致）
+          if (this.role === "department_member" && me.workspaceId) this.workspaceId = me.workspaceId;
+        } catch (e) { /* 忽略 */ }
+      },
+      wsLabel(id) {
+        const w = this.workspaces.find(x => Number(x.id) === Number(id));
+        return w ? w.name : ("部门 " + id);
+      },
+      async uploadDoc() {
+        if (!this.docFile) { this.$message.warning("请选择文件"); return; }
+        if (this.docVisibility !== 1 && !this.workspaceId) { this.$message.warning("请选择归属部门"); return; }
+        // 公开文档也需归属部门归档（后端 document.workspace_id NOT NULL）：未选时默认第一个部门
+        const wsId = this.workspaceId || (this.workspaces.length ? this.workspaces[0].id : 1);
+        const form = new FormData();
+        form.append("file", this.docFile);
+        form.append("workspace_id", wsId);
+        form.append("visibility", this.docVisibility);
+        try {
+          const resp = await fetch("http://127.0.0.1:8000/api/documents/upload", {
+            method: "POST",
+            body: form,
+            headers: { "Authorization": "Bearer " + Auth.token() }
+          });
+          const data = await resp.json();
+          if (data.document_id) this.$message.success("上传成功，chunk 数：" + data.chunk_count);
+          else {
+            // 后端错误详情可能是字符串/数组/对象（如 FastAPI 422 校验），一律转成可读文本
+            const detail = data && data.detail;
+            const msg = typeof detail === "string" ? detail : (detail ? JSON.stringify(detail) : resp.statusText);
+            this.$message.error("上传失败：" + msg);
+          }
+          this.docFile = null;
+          this.loadDocuments();
+        } catch (e) { this.$message.error("上传失败：" + e.message); }
+      },
+      async loadDocuments() {
+        try {
+          // admin 走全量管理列表；department_member 走只读视图（本部门私有 + 公开，服务端脱敏）——department_member 无 /list 权限
+          const url = this.role === "admin" ? "/api/document/list" : "/api/document/overview";
+          const data = await axios.get(url);
+          this.documents = data.data || [];
+          if (this.documents.length && !this.documents.some(d => String(d.workspaceId) === this.docWs)) {
+            this.docWs = String(this.documents[0].workspaceId);
+          }
+        } catch (e) { this.$message.error("加载文档列表失败"); }
+      },
+      async onDocUpdateChange(file, row) {
+        const form = new FormData();
+        form.append("file", file.raw);
+        form.append("workspace_id", row.workspaceId);
+        form.append("visibility", row.visibility || 0);
+        try {
+          const resp = await fetch("http://127.0.0.1:8000/api/documents/" + row.id, {
+            method: "PUT",
+            body: form,
+            headers: { "Authorization": "Bearer " + Auth.token() }
+          });
+          const data = await resp.json();
+          if (data.document_id !== undefined) this.$message.success("更新成功，chunk 数：" + data.chunk_count);
+          else this.$message.error("更新失败：" + (data.detail || resp.statusText));
+          this.loadDocuments();
+        } catch (e) { this.$message.error("更新失败：" + e.message); }
+      },
+      async deleteDocument(row) {
+        try {
+          await this.$confirm(`确认删除「${row.title}」？将同时清除向量索引`, "删除文档", { type: "warning" });
+        } catch (e) { return; }
+        try {
+          const resp = await fetch("http://127.0.0.1:8000/api/documents/" + row.id, {
+            method: "DELETE",
+            headers: { "Authorization": "Bearer " + Auth.token() }
+          });
+          const data = await resp.json();
+          if (data.deleted) this.$message.success("删除成功");
+          else this.$message.error("删除失败：" + (data.detail || resp.statusText));
+          this.loadDocuments();
+        } catch (e) { this.$message.error("删除失败：" + e.message); }
+      },
+      async createUser() {
+        if (!this.newUser.username || !this.newUser.password || !this.newUser.role || !this.newUser.workspaceId) {
+          this.$message.warning("请填写用户名、密码、角色并选择部门");
+          return;
+        }
+        try {
+          await axios.post("/api/auth/create-user", this.newUser);
+          this.$message.success("账号创建成功");
+          this.newUser = { username: "", password: "", role: "department_member", workspaceId: null };
+        } catch (e) { this.$message.error(e.message || "创建失败"); }
+      },
+      async ask() {
+        const q = this.question.trim();
+        if (!q || this.loading) return;   // 入口守卫：同一次点击不可能发出第二个请求
+        this.loading = true;
+        this.messages.push({ role: "user", text: q });
+        this.messages.push({ role: "ai", text: "思考中…" });
+        const aiMsg = this.messages[this.messages.length - 1];
+        // ⚠️ 本段必须包在 try/finally 里：任何一步抛异常（fetch 失败、resp.body 为 null、
+        // 读取中断）都会跳过末尾的复位，导致按钮永久禁用、用户再也发不出消息。
+        try {
+          const resp = await fetch("http://127.0.0.1:8000/api/query", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + (sessionStorage.getItem("token") || "")
+            },
+            body: JSON.stringify({ query: q, thread_id: this.threadId, user_id: "user-" + (sessionStorage.getItem("username") || "1"), authorization: sessionStorage.getItem("token") || null })
+          });
+          // /api/query 用原生 fetch（SSE 需逐块读取），**不经过 common.js 的 axios 响应拦截器**，
+          // 所以这里要自己处理 401 —— 语义与拦截器保持一致：清登录态 + 回登录页，
+          // 而不是让用户看到永远转圈的"思考中…"。
+          if (resp.status === 401) {
+            this.$message.error("登录态已失效，请重新登录");
+            Auth.logout();
+            return;
+          }
+          // 其它非 2xx 也不是 SSE（body 可能是 JSON 错误体），给可读提示后直接返回
+          if (!resp.ok) {
+            aiMsg.text = "请求失败（HTTP " + resp.status + "），请稍后重试";
+            return;
+          }
+          const reader = resp.body.getReader();
+          const decoder = new TextDecoder("utf-8");
+          let buffer = "";
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split("\n\n");
+            buffer = lines.pop();
+            for (const line of lines) {
+              if (!line.startsWith("data:")) continue;
+              try {
+                const chunk = JSON.parse(line.slice(5).trim());
+                if (chunk.type === "result") aiMsg.text = chunk.data.answer;
+                // 错误帧必须显示出来，否则表现为永久"思考中…"。服务端这些都会走 type=error：
+                // 重复提交识别（带 code:409「这条消息刚发过，请 N 秒后再试」）、排队超时、
+                // 身份校验失败。统一按 message 展示即可。
+                else if (chunk.type === "error") aiMsg.text = chunk.message || "出错了，请稍后重试";
+              } catch (e) {}
+            }
+          }
+          this.question = "";        // 仅在成功走完后清空；失败时保留问题便于重试
+          this.loadHitlProposals();
+        } catch (e) {
+          aiMsg.text = "网络异常，请稍后重试";
+        } finally {
+          this.loading = false;      // 正常结束 / 401 提前返回 / 抛异常 / 流中断都会复位
+        }
+      },
+      async loadHitlProposals() {
+        try {
+          const data = await axios.get("/api/hitl/proposals", { params: { status: "pending" } });
+          this.hitlProposals = data.data || [];
+        } catch (e) {
+          this.$message.error("加载待确认操作失败");
+        }
+      },
+      confirmButtonText(p) {
+        if (this.confirmingId === p.id) return "确认中…";
+        if (this.unresolvedProposalIds[p.id]) return "查询确认结果";
+        if (p.operationType !== "REFUND") return "确认";
+        return p.confirmStep === 0 ? "第一次确认" : "第二次确认（执行退款）";
+      },
+      applyHitlStatus(p, state) {
+        if (state.status === "pending") {
+          this.$set(p, "confirmStep", state.confirmStep);
+        } else {
+          this.hitlProposals = this.hitlProposals.filter(item => item.id !== p.id);
+        }
+      },
+      async refreshHitlProposal(p) {
+        try {
+          const resp = await axios.get("/api/hitl/proposals/" + p.id);
+          const state = resp.data || {};
+          this.applyHitlStatus(p, state);
+          this.$delete(this.unresolvedProposalIds, p.id);
+          if (state.status === "pending") {
+            this.$message.info(state.confirmStep > 0
+              ? "第一次确认已成功；如需退款，请点击第二次确认"
+              : "第一次确认尚未生效，可重新确认");
+          } else if (state.status === "executed") {
+            this.$message.success("操作已执行成功");
+          } else {
+            this.$message.warning(state.failureReason || "提议当前状态：" + state.status);
+          }
+          return true;
+        } catch (e) {
+          this.$set(this.unresolvedProposalIds, p.id, true);
+          this.$message.error("确认结果尚未查明，请点击“查询确认结果”后再操作");
+          return false;
+        }
+      },
+      async confirmProposal(p) {
+        if (this.confirmingId === p.id) return;
+        this.confirmingId = p.id;
+        try {
+          if (this.unresolvedProposalIds[p.id]) {
+            await this.refreshHitlProposal(p);
+            return;
+          }
+          // ⚠️ 注意：axios 响应拦截器（common.js:15-22）已经 `return data`，
+          // 所以这里拿到的是【后端 Result 本体】，不是 axios 的响应包装 —— 没有 .data 再包一层。
+          // 并且 `success === false` 已被拦截器转成 reject，能走到下一行就说明必定成功。
+          const resp = await axios.post("/api/hitl/proposals/" + p.id + "/confirm",
+            { expectedStep: p.confirmStep });
+          const r = resp.data || {};
+          this.applyHitlStatus(p, r);
+          if (r.status === "executed") this.$message.success(r.message || "执行成功");
+          else if (r.status === "expired") this.$message.warning("提议已过期");
+          else this.$message.info(r.message || "第一次确认已成功，请再明确确认一次");
+        } catch (e) {
+          // 响应失败不等于服务端未处理；先查最终状态，查询失败时只允许再次查询。
+          this.$set(this.unresolvedProposalIds, p.id, true);
+          await this.refreshHitlProposal(p);
+        } finally {
+          this.confirmingId = null;
+        }
+      },
+      async cancelProposal(p) {
+        try {
+          await axios.post("/api/hitl/proposals/" + p.id + "/cancel");
+          this.$message.info("已取消");
+        } catch (e) {
+          this.$message.error((e.response && e.response.data && e.response.data.errorMsg) || e.message);
+        }
+        this.loadHitlProposals();
+      },
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# 来源（provenance）策略配置（问题 5「来源注入」）
+#
+# 把"来源头长什么样""对外 sources 用什么口径"从代码里抽出来，可配置、可灰度、可回滚。
+# 渲染的唯一实现：app/services/provenance.py（本配置只决定**用哪种形态、带哪些字段**）。
+#
+# 灰度记录：
+#   v1（当前）—— injection.enabled=false、emit.style=rank_only
+#                → 行为与改造前**逐字一致**（纯重构，四处口径统一但输出不变）。
+#   打开后      —— 生成 prompt 的上下文块带上《文档名》+ 章节（doc_chapter）。
+source_policy:
+  version: 1
+
+  # ---- 注入生成 prompt 的来源头 ----
+  injection:
+    enabled: false            # 总开关：false = 行为与改造前一致（可随时回滚）
+    style: doc_chapter        # rank_only | doc_chapter | full
+    # 需要注入的字段（可扩展点）：将来加 version / effective_date / applicable_scope
+    # —— 只改这里，不改代码（渲染见 provenance._EXTRA_FIELDS）
+    include: [document_name, chapter_path]
+    # 来源头上限：防"来源头"挤占 conf/retrieval_policy.yaml 的 context.max_tokens 的正文预算
+    # （原引用的是硬编码常量名 MAX_CONTEXT_TOKENS—— C3：改为引用配置项自身）
+    max_header_chars: 60
+    # 元数据缺失时的行为：skip = 不注入 / 不写该字段；placeholder = 写占位符（显式暴露不完整）
+    on_missing: skip          # skip | placeholder
+
+  # ---- 对外（SSE `sources`）与 Trace 的口径 ----
+  # 单独一项，因为它们是**对外契约**：改形态属于破坏性变更（前端 / 评测都依赖）
+  emit:
+    style: rank_only          # rank_only | doc_chapter | full
+    excerpt_chars: 100        # 正文摘要长度（与改造前一致）

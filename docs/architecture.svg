@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 636" width="1200" height="636" role="img" aria-labelledby="architecture-title architecture-desc">
+<title id="architecture-title">客服请求如何进入业务系统</title>
+<desc id="architecture-desc">FastAPI 从 Java 解析身份，LangGraph 将请求路由到制度问答、数仓查询或业务工具，退款经用户双确认后由 Java 在事务内提交。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4f5d75"/></marker></defs>
+<rect width="1200" height="636" fill="#f5f5f5"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" fill="#2d3142">
+<text x="36" y="44" font-size="29" fill="#2d3142" font-weight="700" text-anchor="start">从提问到执行</text>
+<text x="1164" y="43" font-size="19" fill="#4f5d75" font-weight="400" text-anchor="end">服务端校验身份   /   SSE 回传进度与结果</text>
+<path d="M332 123H420" stroke="#4f5d75" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M778 123H860" stroke="#4f5d75" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1012 170V196Q1012 206 1002 206H203Q193 206 193 216V245" stroke="#4f5d75" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M600 206V245" stroke="#4f5d75" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1012 170V245" stroke="#4f5d75" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="36" y="76" width="296" height="94" rx="12" stroke="#bfc0c0" stroke-width="1.7" fill="#fff"/>
+<text x="184.0" y="112" font-size="23" fill="#2d3142" font-weight="700" text-anchor="middle">客服工作台</text>
+<text x="184.0" y="145" font-size="18" fill="#4f5d75" font-weight="400" text-anchor="middle">Spring Boot 静态页 · 8084</text>
+<rect x="422" y="76" width="356" height="94" rx="12" stroke="#bfc0c0" stroke-width="1.7" fill="#fff"/>
+<text x="600.0" y="112" font-size="23" fill="#2d3142" font-weight="700" text-anchor="middle">FastAPI · 8000</text>
+<text x="600.0" y="145" font-size="18" fill="#4f5d75" font-weight="400" text-anchor="middle">向 Java /api/auth/me 核验令牌</text>
+<rect x="862" y="76" width="300" height="94" rx="12" stroke="#bf4520" stroke-width="1.7" fill="#f9eae5"/>
+<text x="1012.0" y="112" font-size="23" fill="#bf4520" font-weight="700" text-anchor="middle">LangGraph 路由</text>
+<text x="1012.0" y="145" font-size="18" fill="#4f5d75" font-weight="400" text-anchor="middle">改写问题 · 缺少参数先澄清</text>
+<rect x="36" y="246" width="314" height="126" rx="12" stroke="#bfc0c0" stroke-width="1.7" fill="#fff"/>
+<text x="193.0" y="282" font-size="23" fill="#2d3142" font-weight="700" text-anchor="middle">制度问答</text>
+<text x="193.0" y="315" font-size="18" fill="#4f5d75" font-weight="400" text-anchor="middle">Qdrant + Elasticsearch</text>
+<text x="193.0" y="344" font-size="18" fill="#4f5d75" font-weight="400" text-anchor="middle">RRF 融合 · 交叉编码器重排</text>
+<rect x="430" y="246" width="340" height="126" rx="12" stroke="#bfc0c0" stroke-width="1.7" fill="#fff"/>
+<text x="600.0" y="282" font-size="23" fill="#2d3142" font-weight="700" text-anchor="middle">数仓查询</text>
+<text x="600.0" y="315" font-size="18" fill="#4f5d75" font-weight="400" text-anchor="middle">检索表、指标与字段</text>
+<text x="600.0" y="344" font-size="18" fill="#4f5d75" font-weight="400" text-anchor="middle">生成 SQL · 校验与纠错</text>
+<rect x="862" y="246" width="300" height="126" rx="12" stroke="#bfc0c0" stroke-width="1.7" fill="#fff"/>
+<text x="1012.0" y="282" font-size="23" fill="#2d3142" font-weight="700" text-anchor="middle">业务工具</text>
+<text x="1012.0" y="315" font-size="18" fill="#4f5d75" font-weight="400" text-anchor="middle">ReAct · 解析实体</text>
+<text x="1012.0" y="344" font-size="18" fill="#4f5d75" font-weight="400" text-anchor="middle">携带用户令牌调用 Java</text>
+<path d="M193 372V424" stroke="#4f5d75" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M600 372V424" stroke="#4f5d75" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1012 372V424" stroke="#4f5d75" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="36" y="426" width="314" height="126" rx="12" stroke="#bfc0c0" stroke-width="1.7" fill="#fff"/>
+<text x="193.0" y="462" font-size="23" fill="#2d3142" font-weight="700" text-anchor="middle">证据判定</text>
+<text x="193.0" y="495" font-size="18" fill="#4f5d75" font-weight="400" text-anchor="middle">按可见范围过滤并复核</text>
+<text x="193.0" y="524" font-size="18" fill="#4f5d75" font-weight="400" text-anchor="middle">完整回答 / 部分回答 / 拒答</text>
+<rect x="430" y="426" width="340" height="126" rx="12" stroke="#bfc0c0" stroke-width="1.7" fill="#fff"/>
+<text x="600.0" y="462" font-size="23" fill="#2d3142" font-weight="700" text-anchor="middle">MySQL · dw</text>
+<text x="600.0" y="495" font-size="18" fill="#4f5d75" font-weight="400" text-anchor="middle">执行查询</text>
+<text x="600.0" y="524" font-size="18" fill="#4f5d75" font-weight="400" text-anchor="middle">返回结构化数据</text>
+<rect x="862" y="426" width="300" height="126" rx="12" stroke="#bf4520" stroke-width="1.7" fill="#f9eae5"/>
+<text x="1012.0" y="462" font-size="23" fill="#bf4520" font-weight="700" text-anchor="middle">Spring Boot · 业务库</text>
+<text x="1012.0" y="495" font-size="18" fill="#4f5d75" font-weight="400" text-anchor="middle">查询直接返回 · 写入先提议</text>
+<text x="1012.0" y="524" font-size="18" fill="#4f5d75" font-weight="400" text-anchor="middle">退款双确认后事务提交</text>
+<text x="36" y="604" font-size="19" fill="#2d3142" font-weight="700" text-anchor="start">会话恢复</text>
+<text x="145" y="604" font-size="19" fill="#4f5d75" font-weight="400" text-anchor="start">SQLite checkpoint</text>
+<text x="430" y="604" font-size="19" fill="#2d3142" font-weight="700" text-anchor="start">并发控制</text>
+<text x="538" y="604" font-size="19" fill="#4f5d75" font-weight="400" text-anchor="start">按用户串行处理</text>
+<text x="864" y="604" font-size="19" fill="#2d3142" font-weight="700" text-anchor="start">重复确认</text>
+<text x="970" y="604" font-size="19" fill="#4f5d75" font-weight="400" text-anchor="start">校验 expectedStep</text></g></svg>

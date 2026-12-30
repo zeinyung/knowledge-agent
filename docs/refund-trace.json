@@ -1,0 +1,47 @@
+[
+  {
+    "proposal": 2,
+    "step": null,
+    "ok": true,
+    "status": "pending",
+    "count": 0,
+    "order": 2,
+    "message": "退款申请已提交"
+  },
+  {
+    "proposal": 2,
+    "step": 0,
+    "ok": true,
+    "status": "pending",
+    "count": 1,
+    "order": 2,
+    "message": "第一次确认已成功，请再明确确认一次"
+  },
+  {
+    "proposal": 2,
+    "step": 0,
+    "ok": false,
+    "status": "pending",
+    "count": 1,
+    "order": 2,
+    "message": "提议状态已变化，请查询最新结果"
+  },
+  {
+    "proposal": 2,
+    "step": 1,
+    "ok": true,
+    "status": "executed",
+    "count": 2,
+    "order": 6,
+    "message": "ok"
+  },
+  {
+    "proposal": 2,
+    "step": 1,
+    "ok": false,
+    "status": "executed",
+    "count": 2,
+    "order": 6,
+    "message": "提议状态已变化，请查询最新结果"
+  }
+]

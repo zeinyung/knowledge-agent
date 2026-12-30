@@ -1,0 +1,36 @@
+# 答案策略配置（问题 9：拒答双向激励）
+#
+# 把"是否允许推导""何时算证据足够""指标阈值"从代码里抽出来，可配置、可灰度、可回滚。
+# 加载器：app/conf/answer_policy.py（点分路径读取，如 policy("assess_evidence.mode")）。
+#
+# 灰度记录：
+#   v1 shadow —— 只评估写 trace，不改行为；已验：V3-322 上下文下 can_answer=True 且 derivable 带条款编号。
+#   v1 enforce（当前）—— 证据参与生成 + 三态输出；已验：同一条 V3-322 由"无法回答"→ 给出带引用的完整答案。
+answer_policy:
+  version: 1
+
+  # 证据评估（S1）
+  assess_evidence:
+    enabled: true
+    # shadow  = 只评估并写 trace，不改变生成行为
+    # enforce = 评估结果参与生成（当前）
+    mode: enforce
+    # 上下文过短时不值得多花一次 LLM 调用（token 数低于此值直接给保守结论）
+    skip_if_context_lt: 400
+    # derivable（可推导结论）是否允许参与生成
+    enable_derivation: true
+
+  # 三态输出（S3）
+  tri_state:
+    enabled: true           # complete / partial / refuse
+    require_citation: true  # derivable 结论必须带条款编号引用，否则降级为 refuse（防硬套无关条款）
+    # 引用格式（**唯一事实源**，由 app/services/citation.py 读取）—— 覆盖实测三种写法：
+    #   ①《文档名》2.1   ②参考片段3 / 片段3   ③第6.1条（无文档锚点，校验归入 unverifiable）
+    # 口径统一记录：改造前代码内另有第三段（第x.y条）而本配置缺它 —— 两套不一致；
+    # 现以本配置为准（含全部三段），故 has_citation 的行为与改造前**逐字等价**。
+    citation_pattern: "[《【][^》】]{2,40}[》】]\\s*\\d+(?:\\.\\d+)+|(?:参考)?片段\\s*\\d+|第\\s*\\d+(?:\\.\\d+)+\\s*条"
+
+  # 指标阈值（S4）
+  metrics:
+    over_refusal_target: 0.02   # 库内题被误拒率目标 ≤2%（基线 4/160 = 2.5%）
+    partial_rate_warn: 0.30     # 部分回答占比告警线（过高说明检索覆盖不足）

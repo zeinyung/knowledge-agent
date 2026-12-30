@@ -1,0 +1,61 @@
+# 业务实体别名资产（可维护、可评审、可回归的"数据"，不是散落在代码里的 if-else）
+#
+# 来源：knowledge_agent.tb_shop（2026-09-22 直连 MySQL 导出，共 14 家）+ 人工补充别名
+# 用途：供 app/services/entity_resolver.py 把"用户怎么称呼"解析成"系统怎么标识"（id）
+# 维护：店铺改名/新增时更新本文件；aliases 应覆盖 canonical 本身 + 去括号主体 + 常用简称
+version: 2
+entities:
+  shop:
+    - id: 1
+      canonical: "103茶餐厅"
+      aliases: ["103茶餐厅", "103 茶餐厅", "茶餐厅103"]
+    - id: 2
+      canonical: "蔡馬洪涛烤肉·老北京铜锅涮羊肉"
+      aliases: ["蔡馬洪涛烤肉", "蔡马洪涛烤肉", "老北京铜锅涮羊肉", "蔡馬洪涛烤肉·老北京铜锅涮羊肉"]
+    - id: 3
+      canonical: "新白鹿餐厅(运河上街店)"
+      aliases: ["新白鹿餐厅", "新白鹿"]
+    - id: 4
+      canonical: "Mamala(杭州远洋乐堤港店)"
+      aliases: ["Mamala", "mamala"]
+    - id: 5
+      canonical: "海底捞火锅(水晶城购物中心店）"
+      aliases: ["海底捞火锅", "海底捞"]
+    - id: 6
+      canonical: "幸福里老北京涮锅（丝联店）"
+      aliases: ["幸福里老北京涮锅", "幸福里"]
+    - id: 7
+      canonical: "炉鱼(拱墅万达广场店)"
+      aliases: ["炉鱼"]
+    - id: 8
+      canonical: "浅草屋寿司（运河上街店）"
+      aliases: ["浅草屋寿司", "浅草屋"]
+    - id: 9
+      canonical: "羊老三羊蝎子牛仔排北派炭火锅(运河上街店)"
+      aliases: ["羊老三羊蝎子牛仔排北派炭火锅", "羊老三"]
+    - id: 10
+      canonical: "开乐迪KTV（运河上街店）"
+      aliases: ["开乐迪KTV", "开乐迪"]
+    - id: 11
+      canonical: "INLOVE KTV(水晶城店)"
+      aliases: ["INLOVE KTV", "inlove ktv", "INLOVE"]
+    - id: 12
+      canonical: "魅(杭州远洋乐堤港店)"
+      aliases: ["魅"]
+    - id: 13
+      canonical: "讴K拉量贩KTV(北城天地店)"
+      aliases: ["讴K拉量贩KTV", "讴K拉"]
+    - id: 14
+      canonical: "星聚会KTV(拱墅区万达店)"
+      aliases: ["星聚会KTV", "星聚会"]
+
+# 序号别名规则（**通用规则**，不是某个实体的别名，故放规则段）：
+#   用户常用"一号店 / 第 3 号店铺"按序号指代实体。命中后仍要求该 id 在 entities 里存在，
+#   否则返回 ordinal_alias_unknown（不存在的序号 → 不猜，交给澄清）。
+#   覆盖范围刻意收窄到"…号店 / …号店铺"，避免把"1 号券""3 号订单"误判成店铺。
+ordinal_rules:
+  - entity_type: shop
+    enabled: true
+    patterns:
+      - "^(?:第)?\\s*(\\d+)\\s*号(?:店|店铺)?$"
+      - "^(?:第)?\\s*([一二三四五六七八九十]+)\\s*号(?:店|店铺)?$"

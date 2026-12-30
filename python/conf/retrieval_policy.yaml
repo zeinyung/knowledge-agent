@@ -1,0 +1,54 @@
+# 检索策略配置（问题 1：复合 query 占满检索配额）
+#
+# 与 conf/answer_policy.yaml 同构：把"怎么分解需求""配额怎么分""多样性怎么控制"
+# 从代码里抽出来，可配置、可灰度、可回滚。加载器：app/conf/retrieval_policy.py
+#
+# 灰度记录：
+#   v1 S1（当前）—— decompose 产出 sub_questions 并写 trace；demand_retrieval.enabled=false
+#                   → 检索行为与改造前完全一致（shadow）。
+#   v1 S3 —— demand_retrieval.enabled=true 后，检索按需求分配额（每需求保底 + 剩余全局竞争）。
+retrieval_policy:
+  version: 1
+
+  # ---- 需求分解（S1）----
+  decompose:
+    enabled: true
+    # shadow = 只产出 sub_questions + 写 trace，检索不消费（S1）
+    # enforce = 检索与覆盖率判定按需求进行（S2/S3 起）
+    mode: shadow
+    max_sub_questions: 4      # 数量护栏：防止把一句话拆成碎片
+    use_rules_first: true     # 单问句走规则直接返回，不调 LLM（省成本、粒度更稳）
+
+  # ---- 需求级检索 + 预算分配（S3）----
+  demand_retrieval:
+    enabled: false            # 总开关：false 时完全等同改造前（可随时回滚）
+    budget_total: 5           # 基准名额（= K_MIN）
+    # 补丁 1：允许抬高的上限（不配 = 不启用，行为同旧版）。三档：
+    #   floor_k×N ≤ budget_total      → full     （不动作；N≤2 时都是这一档）
+    #   floor_k×N ≤ budget_total_max  → expanded （★抬高上限，保住保底——比降级好）
+    #   floor_k×N >  budget_total_max → degraded （封顶 + 保底降级为均分，并显式标记）
+    # 取值依据：本文件的 context.max_tokens（3000）/ 实测平均片段(~350 token) ≈ 8
+    # （原写的是硬编码常量名 MAX_CONTEXT_TOKENS(3000)，与 P11 提取的配置项重复—— C3）
+    budget_total_max: 8
+    floor_k: 2                # 每个需求保底条数（防弱需求被饿死）
+    recall_top_m: 10          # 每个需求召回条数，必须 > floor_k（保底只"标记"不"截断"）
+    # 统一尺子：跨需求竞争必须用同一把尺子（可比性来自"同一个 query"，不是"同一个池"）
+    #   parent_query = 用父 query 对合并池统一 rerank（最直观）
+    #   rrf_rank     = 跨需求 RRF 排名融合（零额外 rerank 调用）
+    unify_by: parent_query
+    # 保底超额（floor_k × 需求数 > budget_total）时的截断依据
+    truncate_by: unified_score
+    # 补丁 3：把 token 预算前移到"选 K"这一步 —— 消除"选了却进不去"，
+    # 让"每需求保底"的承诺真正可兑现（保底优先于 token；竞争受 token 限额约束）
+    enforce_token_budget: true
+
+  # ---- 文档级多样性（S4，可选）----
+  diversity:
+    strategy: none            # none | mmr | per_doc_quota
+    per_doc_max: 2            # per_doc_quota：每份文档最多进几个片段
+    mmr_lambda: 0.7           # MMR：相关性权重（1.0 = 退化为纯相关性排序）
+
+  # ---- 上下文预算（生成层）----
+  context:
+    max_tokens: 3000          # 预留：按需求分配时，每个需求的最低 token 配额
+    per_demand_min_tokens: 400

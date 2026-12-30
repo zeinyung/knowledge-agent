@@ -1,0 +1,2107 @@
+{
+ "cases": [
+  {
+   "id": "V3-001",
+   "category": "direct",
+   "query": "买办公用品申请时，金额不同由谁审批？",
+   "doc_ids": [
+    84
+   ],
+   "positive_chunk_ids": [
+    "acb2a5af-8917-5907-8245-748512c3be15"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-003",
+   "category": "direct",
+   "query": "差评和舆情事件按什么标准分级？",
+   "doc_ids": [
+    85
+   ],
+   "positive_chunk_ids": [
+    "eaa44cd2-48b7-50e3-86f4-b90b0fc6d277"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-004",
+   "category": "direct",
+   "query": "大客户是如何认定和分级的？",
+   "doc_ids": [
+    86
+   ],
+   "positive_chunk_ids": [
+    "ec46ed10-3061-519a-8562-edc9e9e294e8"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-006",
+   "category": "direct",
+   "query": "店铺货款多长时间结算一次？",
+   "doc_ids": [
+    87
+   ],
+   "positive_chunk_ids": [
+    "5c212338-f379-5cb9-b5b7-702e9673eafd"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-007",
+   "category": "direct",
+   "query": "什么情况下订单可以申请取消？",
+   "doc_ids": [
+    88
+   ],
+   "positive_chunk_ids": [
+    "b69a5a6c-507c-5d8b-a7bd-b4771a9d4705"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-009",
+   "category": "direct",
+   "query": "发票超过开具时间后还能申请补开吗？",
+   "doc_ids": [
+    89
+   ],
+   "positive_chunk_ids": [
+    "b4e99ab6-c447-50d3-adcc-1730e5f73768"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-010",
+   "category": "direct",
+   "query": "回访中客户表示不满意应当如何处理？",
+   "doc_ids": [
+    90
+   ],
+   "positive_chunk_ids": [
+    "5d2de24a-a009-584d-99f3-4e4fc471762e"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-011",
+   "category": "direct",
+   "query": "预订会议室至少需要提前几天申请？",
+   "doc_ids": [
+    91
+   ],
+   "positive_chunk_ids": [
+    "7fbfe2d0-0465-586b-b5da-d9b093a749d9"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-013",
+   "category": "direct",
+   "query": "会员成长值可以通过哪些途径获取？",
+   "doc_ids": [
+    92
+   ],
+   "positive_chunk_ids": [
+    "36adcb13-c7c1-54f9-bc17-39e8420354ac"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-015",
+   "category": "direct",
+   "query": "活动预算分为哪几个审批档位？",
+   "doc_ids": [
+    93
+   ],
+   "positive_chunk_ids": [
+    "12148ece-9ddd-5501-9374-3cea63c82e49"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-017",
+   "category": "direct",
+   "query": "客户下单后要求修改收货地址应如何处理？",
+   "doc_ids": [
+    94
+   ],
+   "positive_chunk_ids": [
+    "8cfe7940-4752-5c21-8521-b94a2b9d520a"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-019",
+   "category": "direct",
+   "query": "各客服渠道的首次响应时效是如何规定的？",
+   "doc_ids": [
+    95
+   ],
+   "positive_chunk_ids": [
+    "d7a42ef1-a853-50d4-982c-50a8304718c7"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-021",
+   "category": "direct",
+   "query": "客户投诉可以通过哪些渠道进行受理？",
+   "doc_ids": [
+    96
+   ],
+   "positive_chunk_ids": [
+    "52c449f2-f0fd-5504-bb44-d4704a5f1fda"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-022",
+   "category": "direct",
+   "query": "退款有哪些类型，分别适用什么情形？",
+   "doc_ids": [
+    97
+   ],
+   "positive_chunk_ids": [
+    "5afde288-a6f8-57f2-badb-ab3c244e38bf"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-024",
+   "category": "direct",
+   "query": "客服交接班时必须交接哪些事项？",
+   "doc_ids": [
+    98
+   ],
+   "positive_chunk_ids": [
+    "25e485ca-4211-599e-8c1c-fa2061be3359"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-025",
+   "category": "direct",
+   "query": "客诉工单创建时按什么标准进行分类？",
+   "doc_ids": [
+    99
+   ],
+   "positive_chunk_ids": [
+    "23ec7f08-aec6-5117-b1ad-35368e15dad8"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-027",
+   "category": "direct",
+   "query": "节假日门店开门关门时间怎么定？",
+   "doc_ids": [
+    100
+   ],
+   "positive_chunk_ids": [
+    "c4822afe-c207-5908-a04d-1cd482440350"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-028",
+   "category": "direct",
+   "query": "自提商品超过保管期限未取会怎样处理？",
+   "doc_ids": [
+    101
+   ],
+   "positive_chunk_ids": [
+    "6e6f0e56-b689-5534-b0f8-ff781a1726c6"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-030",
+   "category": "direct",
+   "query": "想抢秒杀，账号得满足什么条件？",
+   "doc_ids": [
+    102
+   ],
+   "positive_chunk_ids": [
+    "7b504787-f4b1-5b56-bba6-b78b8da62144"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-031",
+   "category": "direct",
+   "query": "秒杀活动设好后，要走哪些审核步骤？",
+   "doc_ids": [
+    103
+   ],
+   "positive_chunk_ids": [
+    "6a1fa6c6-039b-5edf-8909-854384ed70db"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-032",
+   "category": "direct",
+   "query": "平台各配送区域的时效标准是怎样的？",
+   "doc_ids": [
+    104
+   ],
+   "positive_chunk_ids": [
+    "ae3c491d-6b63-53a0-b58d-d97ca110b806"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-033",
+   "category": "direct",
+   "query": "申请商家入驻需要提交哪些材料？",
+   "doc_ids": [
+    105
+   ],
+   "positive_chunk_ids": [
+    "7766b6ca-a891-5e4a-9fdf-45dcd50c88b4"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-035",
+   "category": "direct",
+   "query": "商品标题发布须符合哪些规范？",
+   "doc_ids": [
+    106
+   ],
+   "positive_chunk_ids": [
+    "aae60e9a-2122-5326-b9b8-ca45a0f8a3e8"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-037",
+   "category": "direct",
+   "query": "借用的设备发生损坏或丢失如何赔偿？",
+   "doc_ids": [
+    107
+   ],
+   "positive_chunk_ids": [
+    "7696eed5-7b7a-5c58-9aae-8b7f364f568c"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-038",
+   "category": "direct",
+   "query": "导出公司数据需要经过怎样的审批流程？",
+   "doc_ids": [
+    108
+   ],
+   "positive_chunk_ids": [
+    "6db56411-a918-5acf-88f8-b4d1c5a57651"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-039",
+   "category": "direct",
+   "query": "申请无理由退货须满足哪些条件？",
+   "doc_ids": [
+    109
+   ],
+   "positive_chunk_ids": [
+    "8a8fd74f-7681-5de2-bd34-7c03397121b3"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-040",
+   "category": "direct",
+   "query": "哪些情形下退款申请会被审核拒绝？",
+   "doc_ids": [
+    110
+   ],
+   "positive_chunk_ids": [
+    "b4082eb9-2557-5c4f-be0c-8a380d4a56c5"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-042",
+   "category": "direct",
+   "query": "办理销假手续时需要提交哪些材料？",
+   "doc_ids": [
+    111
+   ],
+   "positive_chunk_ids": [
+    "8ca2b9a1-2fba-5952-962d-c23fd0f2eee5"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-043",
+   "category": "direct",
+   "query": "新员工入职报到前需要准备哪些材料？",
+   "doc_ids": [
+    112
+   ],
+   "positive_chunk_ids": [
+    "bfd7e0a9-5d7a-57e9-8013-6717394378f8"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-045",
+   "category": "direct",
+   "query": "用户对自己的个人信息能行使哪些权利？",
+   "doc_ids": [
+    113
+   ],
+   "positive_chunk_ids": [
+    "bd881ccb-50cf-5b37-b2e7-d3dc731697a8"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-046",
+   "category": "direct",
+   "query": "领取大促专享优惠券有哪些资格限制？",
+   "doc_ids": [
+    114
+   ],
+   "positive_chunk_ids": [
+    "c3e12edd-8301-537c-8bb9-a2047f2d72f6"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-047",
+   "category": "direct",
+   "query": "优惠券核销时系统会进行哪些校验？",
+   "doc_ids": [
+    115
+   ],
+   "positive_chunk_ids": [
+    "9f1ccedc-41c4-5e59-acc4-23d26d6257cc"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-049",
+   "category": "direct",
+   "query": "创建一张优惠券需要完成哪些配置项？",
+   "doc_ids": [
+    116
+   ],
+   "positive_chunk_ids": [
+    "bfcfe62b-3ce9-5b70-b835-f112c615db60"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-051",
+   "category": "direct",
+   "query": "多张优惠券同时满足使用条件时，优先级如何确定？",
+   "doc_ids": [
+    117
+   ],
+   "positive_chunk_ids": [
+    "ab8e55e2-f658-5eee-99e7-516a47f58cdc"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-053",
+   "category": "direct",
+   "query": "员工各项费用报销的额度上限是多少？",
+   "doc_ids": [
+    118
+   ],
+   "positive_chunk_ids": [
+    "8afa91a7-5a99-52c8-9f9a-3a863f5b0eb2",
+    "dc2a56d0-42f6-52a8-8d5c-e15bc31472e2"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-054",
+   "category": "direct",
+   "query": "员工加班时长如何计算与认定？",
+   "doc_ids": [
+    119
+   ],
+   "positive_chunk_ids": [
+    "48cf2c2a-7732-5e67-b0a4-0f0255672a0e"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-056",
+   "category": "direct",
+   "query": "员工离职时，工作交接需要交哪些内容？",
+   "doc_ids": [
+    120
+   ],
+   "positive_chunk_ids": [
+    "20a53d83-2130-517b-baf7-9a19a220ae4e"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-058",
+   "category": "direct",
+   "query": "员工出差预订交通工具执行什么标准？",
+   "doc_ids": [
+    121
+   ],
+   "positive_chunk_ids": [
+    "9e346e44-a131-5b0c-8204-af2ad6d3e4b9"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-059",
+   "category": "direct",
+   "query": "账号注销申请提交后是否设有冷静期？",
+   "doc_ids": [
+    122
+   ],
+   "positive_chunk_ids": [
+    "2166cf62-b6fb-5448-8a65-2da59268eefc"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-060",
+   "category": "direct",
+   "query": "微信支付有没有平台设置的额度限制？",
+   "doc_ids": [
+    123
+   ],
+   "positive_chunk_ids": [
+    "2fcb401e-426b-5bd7-889a-15c6d3f2700a"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-101",
+   "category": "casual",
+   "query": "订单取消了钱啥时候退回来啊",
+   "doc_ids": [
+    88
+   ],
+   "positive_chunk_ids": [
+    "f7e6f8b7-6fb0-5acf-8fa0-b11453508a69"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-103",
+   "category": "casual",
+   "query": "发票抬头开错了能重开不",
+   "doc_ids": [
+    89
+   ],
+   "positive_chunk_ids": [
+    "d07c07be-b310-5e21-91f5-00222721b02f"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-106",
+   "category": "casual",
+   "query": "会议室没聊完能接着续订吗",
+   "doc_ids": [
+    91
+   ],
+   "positive_chunk_ids": [
+    "4028d4c0-ac35-5fcc-a339-b53a9d7859d4"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-110",
+   "category": "casual",
+   "query": "积分都能拿来干啥用",
+   "doc_ids": [
+    92
+   ],
+   "positive_chunk_ids": [
+    "ccda2572-69f2-5e2b-81d5-7b217781a724"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-114",
+   "category": "casual",
+   "query": "门店平时几点开门",
+   "doc_ids": [
+    100
+   ],
+   "positive_chunk_ids": [
+    "9d638cd5-f629-5b91-999e-0b0a8f97dfb0"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-118",
+   "category": "casual",
+   "query": "选自提咋预约到店时间",
+   "doc_ids": [
+    101
+   ],
+   "positive_chunk_ids": [
+    "77e29657-0586-50ca-b3ce-d70064e63223"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-121",
+   "category": "casual",
+   "query": "秒杀一般啥时候开场",
+   "doc_ids": [
+    102
+   ],
+   "positive_chunk_ids": [
+    "5fae77f2-4f60-5609-9509-91b33ac6b543"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-125",
+   "category": "casual",
+   "query": "咋看我家在不在配送范围",
+   "doc_ids": [
+    104
+   ],
+   "positive_chunk_ids": [
+    "8f0eb14e-b991-57a5-852d-8250de59952b"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-129",
+   "category": "casual",
+   "query": "公司数据一共分几级啊",
+   "doc_ids": [
+    108
+   ],
+   "positive_chunk_ids": [
+    "f964653e-bff7-572e-a935-0580af8770eb"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-132",
+   "category": "casual",
+   "query": "退货的快递费谁掏啊",
+   "doc_ids": [
+    109
+   ],
+   "positive_chunk_ids": [
+    "7756bf4c-2d7b-554e-ba06-ac2cb57d5119"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-136",
+   "category": "casual",
+   "query": "入职体检花的钱给报吗",
+   "doc_ids": [
+    112
+   ],
+   "positive_chunk_ids": [
+    "15c1264d-ccd6-56c7-8652-189eeecc1b13"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-140",
+   "category": "casual",
+   "query": "你们都收集我啥信息啊",
+   "doc_ids": [
+    113
+   ],
+   "positive_chunk_ids": [
+    "e2a96fc6-5996-51cc-a674-af4112cbc719"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-144",
+   "category": "casual",
+   "query": "大促券都有多大面额的",
+   "doc_ids": [
+    114
+   ],
+   "positive_chunk_ids": [
+    "6eb21aca-8549-51af-a8e2-97d5682ec3d0"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-148",
+   "category": "casual",
+   "query": "领的券在哪儿能查到",
+   "doc_ids": [
+    117
+   ],
+   "positive_chunk_ids": [
+    "16c58227-bcb9-597c-a1d3-713c4ff7dcf8"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-151",
+   "category": "casual",
+   "query": "报销单被打回一般啥原因",
+   "doc_ids": [
+    118
+   ],
+   "positive_chunk_ids": [
+    "4d610404-5024-5294-a079-789cff86db8e"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-153",
+   "category": "casual",
+   "query": "想销号得满足啥条件",
+   "doc_ids": [
+    122
+   ],
+   "positive_chunk_ids": [
+    "ac3ef7d3-fd6d-5105-9b72-2827e3aa6f88"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-156",
+   "category": "casual",
+   "query": "付款支持微信和支付宝不",
+   "doc_ids": [
+    123
+   ],
+   "positive_chunk_ids": [
+    "afecd902-5cc5-59ed-b22d-322d7f61e29d"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-159",
+   "category": "casual",
+   "query": "领个本子还要登记吗",
+   "doc_ids": [
+    84
+   ],
+   "positive_chunk_ids": [
+    "7c3c3238-6e8b-5d06-89ad-71329f73e192"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-160",
+   "category": "casual",
+   "query": "网上冒出差评多久内得处理",
+   "doc_ids": [
+    85
+   ],
+   "positive_chunk_ids": [
+    "badeaa17-583c-5afc-99b7-f385641accc4"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-161",
+   "category": "casual",
+   "query": "大客户退货得找谁批",
+   "doc_ids": [
+    86
+   ],
+   "positive_chunk_ids": [
+    "934b3185-c670-55b4-8409-e7080be1f7ca"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-162",
+   "category": "casual",
+   "query": "对账单数目不对找谁核实",
+   "doc_ids": [
+    87
+   ],
+   "positive_chunk_ids": [
+    "f95868db-93a4-56a9-81f3-2d8487b8bc7e"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-163",
+   "category": "casual",
+   "query": "满意度电话一般啥时候打来",
+   "doc_ids": [
+    90
+   ],
+   "positive_chunk_ids": [
+    "16e5ac11-cfc7-55c3-a480-1948d23c3a45"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-164",
+   "category": "casual",
+   "query": "申预算都要交啥材料",
+   "doc_ids": [
+    93
+   ],
+   "positive_chunk_ids": [
+    "c2575eee-5882-5388-a32e-9bc253267e70"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-165",
+   "category": "casual",
+   "query": "客服接电话第一句说啥",
+   "doc_ids": [
+    95
+   ],
+   "positive_chunk_ids": [
+    "516a3380-7dd9-58e7-90b1-f4e15ec1cdbb"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-166",
+   "category": "casual",
+   "query": "投诉交上去几天有信儿",
+   "doc_ids": [
+    96
+   ],
+   "positive_chunk_ids": [
+    "531b0b0f-b559-50a2-8dc0-fbc8892f45af"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-167",
+   "category": "casual",
+   "query": "客服自己能决定退钱不",
+   "doc_ids": [
+    97
+   ],
+   "positive_chunk_ids": [
+    "9ba52b1e-2aa2-5da8-9bc5-13eafcb9f271"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-168",
+   "category": "casual",
+   "query": "交接记录一般要保存多久",
+   "doc_ids": [
+    98
+   ],
+   "positive_chunk_ids": [
+    "1b5f968e-ba0a-5627-b9eb-de2077b3ef21"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-169",
+   "category": "casual",
+   "query": "秒杀活动中途崩了咋办",
+   "doc_ids": [
+    103
+   ],
+   "positive_chunk_ids": [
+    "c6d09751-5913-5ea9-a16f-36d927275751"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-170",
+   "category": "casual",
+   "query": "设备借到期了想续咋办",
+   "doc_ids": [
+    107
+   ],
+   "positive_chunk_ids": [
+    "acf445e4-0a44-50fe-8bf9-2c948720ccdc"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-171",
+   "category": "casual",
+   "query": "假休完最晚几天内销假",
+   "doc_ids": [
+    111
+   ],
+   "positive_chunk_ids": [
+    "6791342d-bd9c-5032-a58a-5643169c1506"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-172",
+   "category": "casual",
+   "query": "核销记录要留多长时间",
+   "doc_ids": [
+    115
+   ],
+   "positive_chunk_ids": [
+    "546ab0d5-0c82-539b-98dc-6dc3203e709e"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-173",
+   "category": "casual",
+   "query": "拿钱还是调休能自己选不",
+   "doc_ids": [
+    119
+   ],
+   "positive_chunk_ids": [
+    "3d16cd17-df86-507d-b638-390e4751da2c"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-174",
+   "category": "casual",
+   "query": "离职证明啥时候能拿到手",
+   "doc_ids": [
+    120
+   ],
+   "positive_chunk_ids": [
+    "f12af635-2d57-527d-9696-66148ca50bdc"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-175",
+   "category": "casual",
+   "query": "出差一天饭钱补多少",
+   "doc_ids": [
+    121
+   ],
+   "positive_chunk_ids": [
+    "efacf443-8b02-52f8-ba35-7331ed1d1f72"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-102",
+   "category": "casual",
+   "query": "取消订单一直失败咋回事",
+   "doc_ids": [
+    88
+   ],
+   "positive_chunk_ids": [
+    "b69a5a6c-507c-5d8b-a7bd-b4771a9d4705"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-104",
+   "category": "casual",
+   "query": "电子发票能开吗",
+   "doc_ids": [
+    89
+   ],
+   "positive_chunk_ids": [
+    "8af49291-e805-574a-9249-c9abfb08b750"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-107",
+   "category": "casual",
+   "query": "投影投不出来画面咋办",
+   "doc_ids": [
+    91
+   ],
+   "positive_chunk_ids": [
+    "05f2195d-e32e-5aaf-abab-d40c3b042d0d"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-111",
+   "category": "casual",
+   "query": "最高等级会员有啥特权",
+   "doc_ids": [
+    92
+   ],
+   "positive_chunk_ids": [
+    "45f1cf8f-0568-5db7-8ab4-0f837c28dfaa"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-115",
+   "category": "casual",
+   "query": "晚上九十点还能找到客服吗",
+   "doc_ids": [
+    100
+   ],
+   "positive_chunk_ids": [
+    "cc296da1-0e8b-551b-8ead-9bd3beca7ff0"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-119",
+   "category": "casual",
+   "query": "去店里取货要出示啥",
+   "doc_ids": [
+    101
+   ],
+   "positive_chunk_ids": [
+    "01c16f3e-ed47-5335-8725-fa2a73ad238c"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-122",
+   "category": "casual",
+   "query": "秒杀一个号能抢几件",
+   "doc_ids": [
+    102
+   ],
+   "positive_chunk_ids": [
+    "96ba13fe-06ee-5627-b852-90a1e39b70be"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-126",
+   "category": "casual",
+   "query": "不在家能让放物业吗",
+   "doc_ids": [
+    104
+   ],
+   "positive_chunk_ids": [
+    "fb4eea8b-249e-5ce9-bf14-20480a196f21"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-130",
+   "category": "casual",
+   "query": "数据权限按啥来分",
+   "doc_ids": [
+    108
+   ],
+   "positive_chunk_ids": [
+    "ba0474ef-ee8c-54a0-a31f-75ebf4818dc7"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-133",
+   "category": "casual",
+   "query": "收到的东西是坏的咋换",
+   "doc_ids": [
+    109
+   ],
+   "positive_chunk_ids": [
+    "217ecb12-480a-5e99-84e1-b6deb0aa2123"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-137",
+   "category": "casual",
+   "query": "第一天上班先去哪儿报到",
+   "doc_ids": [
+    112
+   ],
+   "positive_chunk_ids": [
+    "401aa2d7-86c6-5764-b1f7-31329936e389"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-141",
+   "category": "casual",
+   "query": "个人信息超期了咋办",
+   "doc_ids": [
+    113
+   ],
+   "positive_chunk_ids": [
+    "6acfd64c-db96-5bbe-8a9b-3001d7ff1129"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-145",
+   "category": "casual",
+   "query": "这券满多少钱才能用啊",
+   "doc_ids": [
+    114
+   ],
+   "positive_chunk_ids": [
+    "6eb21aca-8549-51af-a8e2-97d5682ec3d0"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-149",
+   "category": "casual",
+   "query": "账户里的券咋突然没了",
+   "doc_ids": [
+    117
+   ],
+   "positive_chunk_ids": [
+    "b1a07ed3-0de2-5531-9c86-0d2870bcf481"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-152",
+   "category": "casual",
+   "query": "报销用的发票有啥讲究",
+   "doc_ids": [
+    118
+   ],
+   "positive_chunk_ids": [
+    "e98d477a-440f-5aed-a6c7-23d7bcade692",
+    "78189838-4043-51b4-a00e-7060613d3a8a"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-154",
+   "category": "casual",
+   "query": "注销后哪些记录还会留",
+   "doc_ids": [
+    122
+   ],
+   "positive_chunk_ids": [
+    "7d36a5ca-be0f-5f93-8e0b-084b2f09ba60"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-201",
+   "category": "cross_doc",
+   "query": "不想买了怎么取消订单？退了之后券还能用吗？",
+   "doc_ids": [
+    88,
+    117
+   ],
+   "positive_chunk_ids": [
+    "b69a5a6c-507c-5d8b-a7bd-b4771a9d4705",
+    "51e9ba1e-7089-50cc-ba84-1d19e40817b1"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-209",
+   "category": "cross_doc",
+   "query": "店铺要结算得先满足什么条件？发票该怎么申请开？",
+   "doc_ids": [
+    87,
+    89
+   ],
+   "positive_chunk_ids": [
+    "3ea9eb82-fd97-509d-85e0-59dd03e84cea",
+    "5a670f78-c131-572f-81f5-9e68533e7b22"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-217",
+   "category": "cross_doc",
+   "query": "退款申请要在收货后多久提？用过的优惠券能要回来吗？",
+   "doc_ids": [
+    110,
+    117
+   ],
+   "positive_chunk_ids": [
+    "b4082eb9-2557-5c4f-be0c-8a380d4a56c5",
+    "51e9ba1e-7089-50cc-ba84-1d19e40817b1"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-221",
+   "category": "cross_doc",
+   "query": "离职时公司东西什么时候还？没用完的调休怎么折算？",
+   "doc_ids": [
+    120,
+    119
+   ],
+   "positive_chunk_ids": [
+    "3b15d4d6-1ce2-5696-994b-4ac514ebb97f",
+    "8b410bbd-5ebc-5721-af3c-7257a30788b6"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-225",
+   "category": "cross_doc",
+   "query": "客户回访打了低分要怎么处理？什么时候需要把投诉往上级升？",
+   "doc_ids": [
+    90,
+    99
+   ],
+   "positive_chunk_ids": [
+    "5d2de24a-a009-584d-99f3-4e4fc471762e",
+    "0caa79a3-8e2b-5e81-9526-1d0e93cca69a"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-229",
+   "category": "cross_doc",
+   "query": "门店自提能改成送货上门吗？普通城市快递要几天到？",
+   "doc_ids": [
+    101,
+    104
+   ],
+   "positive_chunk_ids": [
+    "b5bed4f2-6b0f-5cbb-942f-ce28c7af89a1",
+    "ae3c491d-6b63-53a0-b58d-d97ca110b806"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-233",
+   "category": "cross_doc",
+   "query": "积分能抵多少钱？用了积分后满减门槛怎么算？",
+   "doc_ids": [
+    92,
+    117
+   ],
+   "positive_chunk_ids": [
+    "ccda2572-69f2-5e2b-81d5-7b217781a724",
+    "ab8e55e2-f658-5eee-99e7-516a47f58cdc"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-237",
+   "category": "cross_doc",
+   "query": "差评多久之内要回复？客服回复时哪些话不能说？",
+   "doc_ids": [
+    85,
+    95
+   ],
+   "positive_chunk_ids": [
+    "badeaa17-583c-5afc-99b7-f385641accc4",
+    "2b5a6da9-f89a-5aa4-8267-81e4b77551e0"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-241",
+   "category": "cross_doc",
+   "query": "离职前没报完的费用咋办？公司东西什么时候还？",
+   "doc_ids": [
+    118,
+    120
+   ],
+   "positive_chunk_ids": [
+    "e6a8c153-1d6a-57bd-b352-4922ff906f41",
+    "3b15d4d6-1ce2-5696-994b-4ac514ebb97f"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-245",
+   "category": "cross_doc",
+   "query": "发票抬头开错了怎么换？订单发货后还能取消吗？",
+   "doc_ids": [
+    89,
+    88
+   ],
+   "positive_chunk_ids": [
+    "d07c07be-b310-5e21-91f5-00222721b02f",
+    "b69a5a6c-507c-5d8b-a7bd-b4771a9d4705"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-202",
+   "category": "cross_doc",
+   "query": "已经付了钱还没发货，能取消吗？券会给回来不？",
+   "doc_ids": [
+    88,
+    117
+   ],
+   "positive_chunk_ids": [
+    "b69a5a6c-507c-5d8b-a7bd-b4771a9d4705",
+    "51e9ba1e-7089-50cc-ba84-1d19e40817b1"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-210",
+   "category": "cross_doc",
+   "query": "账单要确认完才能打款吗？之前漏开的票超过90天还能补吗？",
+   "doc_ids": [
+    87,
+    89
+   ],
+   "positive_chunk_ids": [
+    "115ff2df-1594-57e2-a0b4-479d04eb7eb1",
+    "b4e99ab6-c447-50d3-adcc-1730e5f73768"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-218",
+   "category": "cross_doc",
+   "query": "退款审核多久出结果？部分退款的话券还给不？",
+   "doc_ids": [
+    110,
+    117
+   ],
+   "positive_chunk_ids": [
+    "30fdd926-0c56-505f-8862-a818361f96fe",
+    "51e9ba1e-7089-50cc-ba84-1d19e40817b1"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-222",
+   "category": "cross_doc",
+   "query": "辞职要提前多久说？攒的调休多久之内必须休掉？",
+   "doc_ids": [
+    120,
+    119
+   ],
+   "positive_chunk_ids": [
+    "f00b2f04-b449-536b-a9a6-2bb685b7cbea",
+    "8b410bbd-5ebc-5721-af3c-7257a30788b6"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-226",
+   "category": "cross_doc",
+   "query": "重新处理后客户还是不满意找谁？投诉升到二级由谁接手？",
+   "doc_ids": [
+    90,
+    99
+   ],
+   "positive_chunk_ids": [
+    "5d2de24a-a009-584d-99f3-4e4fc471762e",
+    "0caa79a3-8e2b-5e81-9526-1d0e93cca69a"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-230",
+   "category": "cross_doc",
+   "query": "转配送要额外交钱吗？偏远山区下单多久能送到？",
+   "doc_ids": [
+    101,
+    104
+   ],
+   "positive_chunk_ids": [
+    "b5bed4f2-6b0f-5cbb-942f-ce28c7af89a1",
+    "ae3c491d-6b63-53a0-b58d-d97ca110b806"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-234",
+   "category": "cross_doc",
+   "query": "购物攒积分的比例是多少？一张订单能同时用券和积分吗？",
+   "doc_ids": [
+    92,
+    117
+   ],
+   "positive_chunk_ids": [
+    "70af6060-5036-529f-b90b-a3b73fde4590",
+    "ccda2572-69f2-5e2b-81d5-7b217781a724",
+    "ab8e55e2-f658-5eee-99e7-516a47f58cdc"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-238",
+   "category": "cross_doc",
+   "query": "舆情上了热搜算什么级别？客服能跟用户打包票吗？",
+   "doc_ids": [
+    85,
+    95
+   ],
+   "positive_chunk_ids": [
+    "eaa44cd2-48b7-50e3-86f4-b90b0fc6d277",
+    "2b5a6da9-f89a-5aa4-8267-81e4b77551e0"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-242",
+   "category": "cross_doc",
+   "query": "发票开出来超过90天还能报吗？离职结算要多久完成？",
+   "doc_ids": [
+    118,
+    120
+   ],
+   "positive_chunk_ids": [
+    "e98d477a-440f-5aed-a6c7-23d7bcade692",
+    "3b15d4d6-1ce2-5696-994b-4ac514ebb97f"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-246",
+   "category": "cross_doc",
+   "query": "开票申请刚交上去还能撤吗？没付款的订单怎么取消？",
+   "doc_ids": [
+    89,
+    88
+   ],
+   "positive_chunk_ids": [
+    "5a670f78-c131-572f-81f5-9e68533e7b22",
+    "b69a5a6c-507c-5d8b-a7bd-b4771a9d4705"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-203",
+   "category": "cross_doc",
+   "query": "平台单方面取消订单钱能全退吗？券过了有效期还会还吗？",
+   "doc_ids": [
+    88,
+    117
+   ],
+   "positive_chunk_ids": [
+    "f7e6f8b7-6fb0-5acf-8fa0-b11453508a69",
+    "51e9ba1e-7089-50cc-ba84-1d19e40817b1"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-211",
+   "category": "cross_doc",
+   "query": "逾期没确认账单会怎样？开好的票信息错了怎么换？",
+   "doc_ids": [
+    87,
+    89
+   ],
+   "positive_chunk_ids": [
+    "4b64c9c8-023d-546c-ad49-eba5368ab01e",
+    "d07c07be-b310-5e21-91f5-00222721b02f"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-219",
+   "category": "cross_doc",
+   "query": "退款申请在什么情况会被拒？折扣券退了还回账户吗？",
+   "doc_ids": [
+    110,
+    117
+   ],
+   "positive_chunk_ids": [
+    "b4082eb9-2557-5c4f-be0c-8a380d4a56c5",
+    "51e9ba1e-7089-50cc-ba84-1d19e40817b1"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-223",
+   "category": "cross_doc",
+   "query": "交接没弄完会扣着离职证明吗？调休是按什么比例折算的？",
+   "doc_ids": [
+    120,
+    119
+   ],
+   "positive_chunk_ids": [
+    "5a660dcb-491c-58db-a741-b69563b7ad3b",
+    "8b410bbd-5ebc-5721-af3c-7257a30788b6"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-227",
+   "category": "cross_doc",
+   "query": "回访后客户不满意多久再访？升级的投诉多久联系客户？",
+   "doc_ids": [
+    90,
+    99
+   ],
+   "positive_chunk_ids": [
+    "16e5ac11-cfc7-55c3-a480-1948d23c3a45",
+    "333a22e5-df21-55c1-aed6-7937111c969f"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-231",
+   "category": "cross_doc",
+   "query": "配送的订单能改回自提吗？郊区收不到生鲜吗？",
+   "doc_ids": [
+    101,
+    104
+   ],
+   "positive_chunk_ids": [
+    "b5bed4f2-6b0f-5cbb-942f-ce28c7af89a1",
+    "2cbd7c66-5eba-53ad-a0c2-b2a2a59b4924"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-235",
+   "category": "cross_doc",
+   "query": "积分不用的话多久会清零？满减券要够多少钱才能用？",
+   "doc_ids": [
+    92,
+    117
+   ],
+   "positive_chunk_ids": [
+    "9ef90dd3-c87a-5890-90d3-a017404fb478",
+    "8d9479ae-393a-56aa-a7a0-a138b6c749de"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-239",
+   "category": "cross_doc",
+   "query": "重大舆情多久内要对外发声？用户在线问多久得回？",
+   "doc_ids": [
+    85,
+    95
+   ],
+   "positive_chunk_ids": [
+    "badeaa17-583c-5afc-99b7-f385641accc4",
+    "d7a42ef1-a853-50d4-982c-50a8304718c7"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-243",
+   "category": "cross_doc",
+   "query": "没结清的报销会从哪儿扣？离职后工资什么时候发？",
+   "doc_ids": [
+    118,
+    120
+   ],
+   "positive_chunk_ids": [
+    "e6a8c153-1d6a-57bd-b352-4922ff906f41",
+    "3b15d4d6-1ce2-5696-994b-4ac514ebb97f"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-247",
+   "category": "cross_doc",
+   "query": "取消订单钱多久退到账？跨月的票还能换开吗？",
+   "doc_ids": [
+    89,
+    88
+   ],
+   "positive_chunk_ids": [
+    "d07c07be-b310-5e21-91f5-00222721b02f",
+    "f7e6f8b7-6fb0-5acf-8fa0-b11453508a69"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-301",
+   "category": "trap",
+   "query": "新建优惠券时面额可以设成多少？",
+   "doc_ids": [
+    116
+   ],
+   "distractor_doc_ids": [
+    117
+   ],
+   "positive_chunk_ids": [
+    "bfcfe62b-3ce9-5b70-b835-f112c615db60"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-305",
+   "category": "trap",
+   "query": "创建秒杀活动时价格有什么要求？",
+   "doc_ids": [
+    103
+   ],
+   "distractor_doc_ids": [
+    102
+   ],
+   "positive_chunk_ids": [
+    "75070342-26ef-5ac3-8a06-52bd2b29a82a"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-309",
+   "category": "trap",
+   "query": "退款申请是哪个部门负责审？",
+   "doc_ids": [
+    110
+   ],
+   "distractor_doc_ids": [
+    109
+   ],
+   "positive_chunk_ids": [
+    "0860d79a-79f4-58de-af4e-857b6b00e610"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-313",
+   "category": "trap",
+   "query": "个人用户在平台买东西不想要了几天能退？",
+   "doc_ids": [
+    109
+   ],
+   "distractor_doc_ids": [
+    86
+   ],
+   "positive_chunk_ids": [
+    "8a8fd74f-7681-5de2-bd34-7c03397121b3"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-317",
+   "category": "trap",
+   "query": "笔记本电脑怎么连会议室的投影？",
+   "doc_ids": [
+    91
+   ],
+   "distractor_doc_ids": [
+    107
+   ],
+   "positive_chunk_ids": [
+    "dfc69f9b-9d6c-5ebe-86bd-bb88007cb614"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-321",
+   "category": "trap",
+   "query": "日常优惠券两张能一起用吗？",
+   "doc_ids": [
+    117
+   ],
+   "distractor_doc_ids": [
+    114
+   ],
+   "positive_chunk_ids": [
+    "3ec520b9-2dc8-5010-acce-2cbec9aab4e1"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-325",
+   "category": "trap",
+   "query": "假期结束回来后几天内要销假？",
+   "doc_ids": [
+    111
+   ],
+   "distractor_doc_ids": [
+    119
+   ],
+   "positive_chunk_ids": [
+    "6791342d-bd9c-5032-a58a-5643169c1506"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-329",
+   "category": "trap",
+   "query": "网上买的东西偏远地区能送吗？",
+   "doc_ids": [
+    104
+   ],
+   "distractor_doc_ids": [
+    101
+   ],
+   "positive_chunk_ids": [
+    "8f0eb14e-b991-57a5-852d-8250de59952b"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-333",
+   "category": "trap",
+   "query": "注销之后哪些个人信息还会被留着？",
+   "doc_ids": [
+    122
+   ],
+   "distractor_doc_ids": [
+    113
+   ],
+   "positive_chunk_ids": [
+    "7d36a5ca-be0f-5f93-8e0b-084b2f09ba60"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-302",
+   "category": "trap",
+   "query": "优惠券的使用门槛怎么设置？",
+   "doc_ids": [
+    116
+   ],
+   "distractor_doc_ids": [
+    117
+   ],
+   "positive_chunk_ids": [
+    "bfcfe62b-3ce9-5b70-b835-f112c615db60"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-306",
+   "category": "trap",
+   "query": "每场秒杀上线前需要谁批准？",
+   "doc_ids": [
+    103
+   ],
+   "distractor_doc_ids": [
+    102
+   ],
+   "positive_chunk_ids": [
+    "6a1fa6c6-039b-5edf-8909-854384ed70db"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-310",
+   "category": "trap",
+   "query": "退款审核一般多久出结果？",
+   "doc_ids": [
+    110
+   ],
+   "distractor_doc_ids": [
+    109
+   ],
+   "positive_chunk_ids": [
+    "30fdd926-0c56-505f-8862-a818361f96fe"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-314",
+   "category": "trap",
+   "query": "个人在平台买的商品有质量问题多久能退？",
+   "doc_ids": [
+    109
+   ],
+   "distractor_doc_ids": [
+    86
+   ],
+   "positive_chunk_ids": [
+    "217ecb12-480a-5e99-84e1-b6deb0aa2123"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-318",
+   "category": "trap",
+   "query": "怎么用会议室的设备开视频会议？",
+   "doc_ids": [
+    91
+   ],
+   "distractor_doc_ids": [
+    107
+   ],
+   "positive_chunk_ids": [
+    "d8ef1357-e7c2-5234-96cd-330f9ce9d0be"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-322",
+   "category": "trap",
+   "query": "日常优惠券要满多少钱才能用？",
+   "doc_ids": [
+    117
+   ],
+   "distractor_doc_ids": [
+    114
+   ],
+   "positive_chunk_ids": [
+    "8d9479ae-393a-56aa-a7a0-a138b6c749de"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-326",
+   "category": "trap",
+   "query": "销假的时候要交什么材料？",
+   "doc_ids": [
+    111
+   ],
+   "distractor_doc_ids": [
+    119
+   ],
+   "positive_chunk_ids": [
+    "8ca2b9a1-2fba-5952-962d-c23fd0f2eee5"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-330",
+   "category": "trap",
+   "query": "订单从什么时候开始算配送时效",
+   "doc_ids": [
+    104
+   ],
+   "distractor_doc_ids": [
+    101
+   ],
+   "positive_chunk_ids": [
+    "ae3c491d-6b63-53a0-b58d-d97ca110b806"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-334",
+   "category": "trap",
+   "query": "账号注销提交后还能反悔撤回吗？",
+   "doc_ids": [
+    122
+   ],
+   "distractor_doc_ids": [
+    113
+   ],
+   "positive_chunk_ids": [
+    "2166cf62-b6fb-5448-8a65-2da59268eefc"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-303",
+   "category": "trap",
+   "query": "优惠券对外发放前要经过谁的审核？",
+   "doc_ids": [
+    116
+   ],
+   "distractor_doc_ids": [
+    117
+   ],
+   "positive_chunk_ids": [
+    "69daec95-e501-51d1-b81b-42855dad4dd3"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-307",
+   "category": "trap",
+   "query": "秒杀活动提交后多久能批下来？",
+   "doc_ids": [
+    103
+   ],
+   "distractor_doc_ids": [
+    102
+   ],
+   "positive_chunk_ids": [
+    "1d00dd8a-510f-5b52-9e94-50968746853c"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-311",
+   "category": "trap",
+   "query": "退款审核不通过都有哪些原因？",
+   "doc_ids": [
+    110
+   ],
+   "distractor_doc_ids": [
+    109
+   ],
+   "positive_chunk_ids": [
+    "b4082eb9-2557-5c4f-be0c-8a380d4a56c5"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-315",
+   "category": "trap",
+   "query": "个人用户退货后钱多久到账？",
+   "doc_ids": [
+    109
+   ],
+   "distractor_doc_ids": [
+    86
+   ],
+   "positive_chunk_ids": [
+    "9c235314-570b-5c26-a6d8-70f2f3c57723"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-319",
+   "category": "trap",
+   "query": "会议室投影没反应怎么处理？",
+   "doc_ids": [
+    91
+   ],
+   "distractor_doc_ids": [
+    107
+   ],
+   "positive_chunk_ids": [
+    "05f2195d-e32e-5aaf-abab-d40c3b042d0d"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-323",
+   "category": "trap",
+   "query": "订单退款后日常优惠券会退回吗？",
+   "doc_ids": [
+    117
+   ],
+   "distractor_doc_ids": [
+    114
+   ],
+   "positive_chunk_ids": [
+    "51e9ba1e-7089-50cc-ba84-1d19e40817b1"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-327",
+   "category": "trap",
+   "query": "年假可以分几次休、最少休多久？",
+   "doc_ids": [
+    111
+   ],
+   "distractor_doc_ids": [
+    119
+   ],
+   "positive_chunk_ids": [
+    "a7636b5f-f851-5131-b8c5-38b39471fb5f"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-331",
+   "category": "trap",
+   "query": "网上买生鲜可以送货上门吗？",
+   "doc_ids": [
+    104
+   ],
+   "distractor_doc_ids": [
+    101
+   ],
+   "positive_chunk_ids": [
+    "2cbd7c66-5eba-53ad-a0c2-b2a2a59b4924"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-335",
+   "category": "trap",
+   "query": "注销后我的数据是怎么删掉的？",
+   "doc_ids": [
+    122
+   ],
+   "distractor_doc_ids": [
+    113
+   ],
+   "positive_chunk_ids": [
+    "5ed1ef58-8374-518b-badb-1f77e11bac03"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-304",
+   "category": "trap",
+   "query": "优惠券的有效期应该怎么设置？",
+   "doc_ids": [
+    116
+   ],
+   "distractor_doc_ids": [
+    117
+   ],
+   "positive_chunk_ids": [
+    "bfcfe62b-3ce9-5b70-b835-f112c615db60"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-308",
+   "category": "trap",
+   "query": "秒杀上线前库存要核对哪些内容？",
+   "doc_ids": [
+    103
+   ],
+   "distractor_doc_ids": [
+    102
+   ],
+   "positive_chunk_ids": [
+    "90b361ee-0a58-5f1f-9e02-5d1f8bffabc3"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-312",
+   "category": "trap",
+   "query": "退款被驳回了怎么申诉？",
+   "doc_ids": [
+    110
+   ],
+   "distractor_doc_ids": [
+    109
+   ],
+   "positive_chunk_ids": [
+    "4b078d5a-6351-5cd2-9180-36ad666be4ec"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-316",
+   "category": "trap",
+   "query": "个人用户无理由退货运费要自己出吗？",
+   "doc_ids": [
+    109
+   ],
+   "distractor_doc_ids": [
+    86
+   ],
+   "positive_chunk_ids": [
+    "7756bf4c-2d7b-554e-ba06-ac2cb57d5119"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-320",
+   "category": "trap",
+   "query": "订会议室需要提前几天？",
+   "doc_ids": [
+    91
+   ],
+   "distractor_doc_ids": [
+    107
+   ],
+   "positive_chunk_ids": [
+    "7fbfe2d0-0465-586b-b5da-d9b093a749d9"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-324",
+   "category": "trap",
+   "query": "哪些日常优惠券不能同时使用？",
+   "doc_ids": [
+    117
+   ],
+   "distractor_doc_ids": [
+    114
+   ],
+   "positive_chunk_ids": [
+    "ab8e55e2-f658-5eee-99e7-516a47f58cdc"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-328",
+   "category": "trap",
+   "query": "超时没销假会怎么样？",
+   "doc_ids": [
+    111
+   ],
+   "distractor_doc_ids": [
+    119
+   ],
+   "positive_chunk_ids": [
+    "7f108af1-73e0-5c49-9d3a-fe22631afd3a"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-332",
+   "category": "trap",
+   "query": "选平台快递的话同城当天能到吗？",
+   "doc_ids": [
+    104
+   ],
+   "distractor_doc_ids": [
+    101
+   ],
+   "positive_chunk_ids": [
+    "ae3c491d-6b63-53a0-b58d-d97ca110b806"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-336",
+   "category": "trap",
+   "query": "什么情况下不能注销账号？",
+   "doc_ids": [
+    122
+   ],
+   "distractor_doc_ids": [
+    113
+   ],
+   "positive_chunk_ids": [
+    "ac3ef7d3-fd6d-5105-9b72-2827e3aa6f88"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-337",
+   "category": "trap",
+   "query": "优惠券刚过期还有补救办法吗？",
+   "doc_ids": [
+    117
+   ],
+   "distractor_doc_ids": [
+    115
+   ],
+   "positive_chunk_ids": [
+    "b1a07ed3-0de2-5531-9c86-0d2870bcf481"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-338",
+   "category": "trap",
+   "query": "过期没用掉的券会被收回吗？",
+   "doc_ids": [
+    117
+   ],
+   "distractor_doc_ids": [
+    115
+   ],
+   "positive_chunk_ids": [
+    "b1a07ed3-0de2-5531-9c86-0d2870bcf481"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-339",
+   "category": "trap",
+   "query": "优惠券核销要满多少金额才行？",
+   "doc_ids": [
+    117
+   ],
+   "distractor_doc_ids": [
+    115
+   ],
+   "positive_chunk_ids": [
+    "8d9479ae-393a-56aa-a7a0-a138b6c749de"
+   ],
+   "check": "pass"
+  },
+  {
+   "id": "V3-340",
+   "category": "trap",
+   "query": "优惠券过期了还能恢复使用吗？",
+   "doc_ids": [
+    117
+   ],
+   "distractor_doc_ids": [
+    115
+   ],
+   "positive_chunk_ids": [
+    "b1a07ed3-0de2-5531-9c86-0d2870bcf481"
+   ],
+   "check": "pass"
+  }
+ ]
+}
